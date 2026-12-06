@@ -35,15 +35,14 @@
         <h1>Berkay Göçer</h1>
         <h2 class="hero-title">Mechatronics engineer building <span class="accent">robots that see, plan and move.</span></h2>
         <p class="hero-text">
-          Final-year Mechatronics Engineering student at Yıldız Technical University and
-          part-time production engineer at Bosch. I learn robotics by building it —
-          from kinematics to perception and AI.
+          Mechatronics Engineering student at Yıldız Technical University and part-time
+          production engineering intern at Bosch. From integration engineering at Baykar and UAV
+          competition teams to robot kinematics — I learn robotics by building it.
         </p>
         <div class="hero-buttons">
           <a href="#projects" class="btn btn-primary">View projects</a>
           <a href="https://github.com/berkayygocer" class="btn btn-secondary" target="_blank" rel="noopener">GitHub</a>
-          <!-- TODO: replace # with your LinkedIn profile URL -->
-          <a href="#" class="btn btn-secondary" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.linkedin.com/in/berkaygocer" class="btn btn-secondary" target="_blank" rel="noopener">LinkedIn</a>
         </div>
       </div>
 
@@ -62,70 +61,83 @@
         <p class="section-label">01 — Projects</p>
         <h2 class="section-title">Things I've built</h2>
 
-        <div class="projects-grid">
+        <!-- Filter buttons: script.js shows/hides cards by their data-category -->
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="robotics">Robotics</button>
+          <button class="filter" data-filter="uav">UAV</button>
+          <button class="filter" data-filter="design">Design</button>
+          <button class="filter" data-filter="software">Software</button>
+        </div>
 
-          <article class="project">
-            <a href="https://github.com/berkayygocer/inverse-kinematics-3dof" target="_blank" rel="noopener" class="project-media">
-              <img src="https://raw.githubusercontent.com/berkayygocer/inverse-kinematics-3dof/main/demo_figure8.gif"
-                   alt="3-DOF robot arm tracking a figure-8 path, with live joint-angle plots" loading="lazy">
-            </a>
-            <div class="project-body">
-              <p class="project-type">Robotics · Kinematics</p>
-              <h3>Inverse Kinematics of a 3-DOF Robot Arm</h3>
-              <p>Closed-form FK/IK solver with elbow-up and elbow-down solutions and workspace checks.
-                 Validated against forward kinematics with unit tests on 400 random poses.</p>
-              <ul class="tags">
-                <li>Python</li><li>NumPy</li><li>Matplotlib</li><li>pytest</li>
-              </ul>
-              <a href="https://github.com/berkayygocer/inverse-kinematics-3dof" class="link" target="_blank" rel="noopener">View code →</a>
-            </div>
+        <!-- Featured project: wide card with the demo GIF -->
+        <article class="project featured" data-category="software robotics">
+          <a href="https://github.com/berkayygocer/inverse-kinematics-3dof" target="_blank" rel="noopener" class="project-media">
+            <img src="https://raw.githubusercontent.com/berkayygocer/inverse-kinematics-3dof/main/demo_figure8.gif"
+                 alt="3-DOF robot arm tracking a figure-8 path, with live joint-angle plots" loading="lazy">
+          </a>
+          <div class="project-body">
+            <p class="project-type">Featured · Robotics software</p>
+            <h3>Inverse Kinematics of a 3-DOF Robot Arm</h3>
+            <p>Closed-form FK/IK solver with elbow-up and elbow-down solutions and workspace checks.
+               Validated against forward kinematics with unit tests on 400 random poses, and
+               visualized as a 3D animation with live joint-angle plots.</p>
+            <ul class="tags">
+              <li>Python</li><li>NumPy</li><li>Matplotlib</li><li>pytest</li>
+            </ul>
+            <a href="https://github.com/berkayygocer/inverse-kinematics-3dof" class="link" target="_blank" rel="noopener">View code →</a>
+          </div>
+        </article>
+
+        <!-- TODO: add a photo to any card with: <img class="card-photo" src="images/NAME.jpg" alt="..."> -->
+        <div class="cards-grid">
+
+          <article class="card" data-category="uav design">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M12 7v10M5 9l-3 3 3 3M19 9l3 3-3 3"/><circle cx="12" cy="12" r="2"/></svg>
+            <p class="project-type">IMechE UAS Challenge 2025</p>
+            <h3>Tuna Mini UAV</h3>
+            <p>Designed a mini UAV for the Institution of Mechanical Engineers' international UAS Challenge.</p>
+            <ul class="tags"><li>UAV design</li><li>SolidWorks</li><li>Aerodynamics</li></ul>
           </article>
 
-          <article class="project">
-            <!-- TODO: replace this placeholder with a photo: <img src="images/ball-launcher.jpg" alt="..."> -->
-            <div class="project-media placeholder">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>
-              <span>Photos coming soon</span>
-            </div>
-            <div class="project-body">
-              <p class="project-type">Graduation project · In progress</p>
-              <h3>Goalkeeper Training Ball Launcher</h3>
-              <p>Team project: a ball-throwing machine with a pan-tilt launcher head that aims shots for goalkeeper training.</p>
-              <ul class="tags">
-                <li>Mechatronic design</li><li>Pan-tilt control</li><li>Teamwork</li>
-              </ul>
-            </div>
+          <article class="card" data-category="uav design">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M12 7v10M5 9l-3 3 3 3M19 9l3 3-3 3"/><circle cx="12" cy="12" r="2"/></svg>
+            <p class="project-type">TEKNOFEST 2025</p>
+            <h3>AVCI-2 Mini UAV</h3>
+            <p>Contributed to the design of a mini UAV for TEKNOFEST, Türkiye's largest technology competition.</p>
+            <ul class="tags"><li>UAV design</li><li>CAD</li><li>Teamwork</li></ul>
           </article>
 
-          <article class="project">
-            <div class="project-media placeholder">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
-              <span>Photos coming soon</span>
-            </div>
-            <div class="project-body">
-              <p class="project-type">Team project · In progress</p>
-              <h3>Solar Tracking System</h3>
-              <p>Multidisciplinary design project with mechanical and industrial engineering students: a system that keeps a panel facing the sun.</p>
-              <ul class="tags">
-                <li>Mechatronics</li><li>Control</li><li>Teamwork</li>
-              </ul>
-            </div>
+          <article class="card" data-category="robotics">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="6" rx="3"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M12 9V5m-2 0h4"/></svg>
+            <p class="project-type">Autonomous robotics</p>
+            <h3>Autonomous Pipe Inspection Robot</h3>
+            <p>Developed a robot that travels through pipes autonomously to inspect them.</p>
+            <ul class="tags"><li>Mechatronics</li><li>Embedded</li><li>C/C++</li></ul>
           </article>
 
-          <article class="project">
-            <div class="project-media placeholder">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg>
-              <span>berkayygocer.github.io</span>
-            </div>
-            <div class="project-body">
-              <p class="project-type">Web</p>
-              <h3>This Website</h3>
-              <p>Hand-written HTML, CSS and JavaScript — including the live inverse kinematics arm at the top of the page. Hosted on GitHub Pages.</p>
-              <ul class="tags">
-                <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li>
-              </ul>
-              <a href="https://github.com/berkayygocer/berkayygocer.github.io" class="link" target="_blank" rel="noopener">View code →</a>
-            </div>
+          <article class="card" data-category="robotics">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="10" rx="2"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/><path d="M12 7V4M2 12h3M19 12h3"/></svg>
+            <p class="project-type">Autonomous robotics</p>
+            <h3>Obstacle-Avoiding Robots</h3>
+            <p>Designed and manufactured autonomous mobile robots that detect and avoid obstacles.</p>
+            <ul class="tags"><li>Sensors</li><li>Embedded</li><li>Manufacturing</li></ul>
+          </article>
+
+          <article class="card" data-category="design robotics">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>
+            <p class="project-type">Graduation project · In progress</p>
+            <h3>Goalkeeper Training Ball Launcher</h3>
+            <p>Team project: a ball-throwing machine with a pan-tilt launcher head that aims shots for goalkeeper training.</p>
+            <ul class="tags"><li>Mechatronic design</li><li>Pan-tilt control</li></ul>
+          </article>
+
+          <article class="card" data-category="design">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+            <p class="project-type">Team project · In progress</p>
+            <h3>Solar Tracking System</h3>
+            <p>Multidisciplinary design project with mechanical and industrial engineering students.</p>
+            <ul class="tags"><li>Mechatronics</li><li>Control</li></ul>
           </article>
 
         </div>
@@ -140,26 +152,37 @@
 
         <div class="experience-grid">
           <ol class="timeline">
-            <!-- TODO: add dates, e.g. <p class="date">Sep 2026 – Present</p> -->
             <li>
+              <!-- TODO: Bosch — description from LinkedIn goes here -->
               <h3>Production Engineering Intern <span>· Bosch</span></h3>
               <p class="date">Part-time</p>
+            </li>
+            <li>
+              <h3>Integration Development Engineering Intern <span>· Baykar Technologies</span></h3>
+              <p class="date">Sep 2025 – Dec 2025</p>
               <ul>
-                <li>Support the production engineering team on a high-volume product line.</li>
-                <li>Prepared the work instruction for an acoustic noise-monitoring system and its rollout to other areas.</li>
-                <li>Maintain the team's meeting data that feeds a Power BI report.</li>
+                <li>Developed ergonomic mechanical solutions with integration teams.</li>
+                <li>Designed modular parts to improve subsystem compatibility and manufacturability.</li>
+                <li>Supported tools to reduce integration and assembly time.</li>
+                <li>Assisted in research on robotic production line development.</li>
               </ul>
             </li>
             <li>
-              <h3>Intern <span>· Baykar</span></h3>
+              <h3>Mechanical &amp; Aerodynamic Team Member <span>· Lagari UAV Team</span></h3>
+              <p class="date">Nov 2024 – Nov 2025</p>
               <ul>
-                <li>Internship at Türkiye's leading UAV manufacturer.</li>
+                <li>Designed protective enclosures in SolidWorks for additive manufacturing and CNC machining.</li>
+                <li>Developed structural UAV components.</li>
+                <li>Supported post-production and assembly testing.</li>
               </ul>
             </li>
             <li>
-              <h3>Workshop Intern</h3>
+              <h3>Manufacturing Engineering Intern <span>· Marimak Makina</span></h3>
+              <p class="date">Jun 2023 – Sep 2023</p>
               <ul>
-                <li>Hands-on manufacturing and workshop practice.</li>
+                <li>Supported production operations using CNC turning and milling machines.</li>
+                <li>Followed manufacturing processes through technical drawing interpretation.</li>
+                <li>Assisted in material selection, dimensional control and quality checks.</li>
               </ul>
             </li>
           </ol>
@@ -169,13 +192,25 @@
               <p class="card-label">Education</p>
               <h3>B.Sc. Mechatronics Engineering</h3>
               <p>Yıldız Technical University</p>
-              <p class="muted">100% English-medium · Final year</p>
+              <p class="muted">Sep 2022 – Present · 100% English-medium</p>
             </div>
             <div class="info-card">
-              <p class="card-label">Toolbox</p>
-              <ul class="tags">
-                <li>Python</li><li>NumPy</li><li>Matplotlib</li><li>pytest</li>
-                <li>Git</li><li>Linux</li><li>HTML/CSS/JS</li><li>Power BI</li>
+              <p class="card-label">Skills</p>
+              <p class="skill-group">Design &amp; CAD</p>
+              <ul class="tags"><li>CATIA</li><li>SolidWorks</li><li>AutoCAD</li></ul>
+              <p class="skill-group">Programming</p>
+              <ul class="tags"><li>Python</li><li>C++</li><li>C</li><li>NumPy</li><li>Git</li><li>Linux</li></ul>
+              <p class="skill-group">Analysis &amp; Simulation</p>
+              <ul class="tags"><li>ANSYS</li><li>MATLAB</li></ul>
+            </div>
+            <div class="info-card">
+              <p class="card-label">Certifications</p>
+              <ul class="cert-list">
+                <li>Bosch Mobility Training Program 2025 <span>Bosch Türkiye</span></li>
+                <li>IMechE UAS Challenge 2025 <span>Institution of Mechanical Engineers</span></li>
+                <li>SolidWorks Certification <span>Dassault Systèmes</span></li>
+                <li>Engineering &amp; Supply Chain Job Simulations <span>GE Aerospace</span></li>
+                <li>English B2+ <span>Anglo-Continental School of English</span></li>
               </ul>
             </div>
           </aside>
@@ -226,9 +261,10 @@
         <p class="contact-text">
           I'm looking for opportunities in robotics and AI — internships, research and junior roles.
         </p>
+        <p class="contact-email"><a href="mailto:berkayygocer@gmail.com">berkayygocer@gmail.com</a></p>
         <div class="hero-buttons center">
-          <!-- TODO: replace # with your LinkedIn profile URL -->
-          <a href="#" class="btn btn-primary" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          <a href="mailto:berkayygocer@gmail.com" class="btn btn-primary">Email me</a>
+          <a href="https://www.linkedin.com/in/berkaygocer" class="btn btn-secondary" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://github.com/berkayygocer" class="btn btn-secondary" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>

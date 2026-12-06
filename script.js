@@ -192,3 +192,22 @@ canvas.addEventListener("pointerleave", () => { mouse = null; });
 window.addEventListener("resize", resize);
 resize();
 draw();
+
+// =================================================================
+// Project filters: show only the cards whose data-category matches
+// =================================================================
+const filterButtons = document.querySelectorAll(".filter");
+const projects = document.querySelectorAll(".project, .card");
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const selected = button.dataset.filter;
+
+    filterButtons.forEach((b) => b.classList.toggle("active", b === button));
+    projects.forEach((card) => {
+      const categories = (card.dataset.category || "").split(" ");
+      const show = selected === "all" || categories.includes(selected);
+      card.classList.toggle("is-hidden", !show);
+    });
+  });
+});
