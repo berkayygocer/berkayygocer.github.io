@@ -12,170 +12,224 @@
 </head>
 <body>
 
-  <!-- Navigation bar: stays at the top while scrolling -->
+  <!-- ===== Navigation bar ===== -->
   <nav class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="logo">BG<span>.</span></a>
       <ul class="nav-links">
-        <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#learning">Learning</a></li>
         <li><a href="#contact">Contact</a></li>
+        <!-- TODO: add your CV as resume.pdf in this folder, then remove the "hidden" class -->
+        <li class="hidden"><a href="resume.pdf" class="nav-cta">Resume</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- Hero: the first thing visitors see -->
+  <!-- ===== Hero: intro text + live robot arm ===== -->
   <header id="top" class="hero">
-    <div class="container">
-      <p class="eyebrow">Hi, I'm</p>
-      <h1>Berkay Göçer</h1>
-      <h2 class="hero-title">Mechatronics Engineer in the making — <span class="accent">robotics, perception &amp; AI</span></h2>
-      <p class="hero-text">
-        Final-year Mechatronics Engineering student at Yıldız Technical University and
-        part-time production engineer at Bosch. I build hands-on robotics projects and
-        document everything I learn along the way.
-      </p>
-      <div class="hero-buttons">
-        <a href="#projects" class="btn btn-primary">View my projects</a>
-        <a href="https://github.com/berkayygocer" class="btn btn-secondary">GitHub</a>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <p class="eyebrow">Hi, I'm</p>
+        <h1>Berkay Göçer</h1>
+        <h2 class="hero-title">Mechatronics engineer building <span class="accent">robots that see, plan and move.</span></h2>
+        <p class="hero-text">
+          Final-year Mechatronics Engineering student at Yıldız Technical University and
+          part-time production engineer at Bosch. I learn robotics by building it —
+          from kinematics to perception and AI.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">View projects</a>
+          <a href="https://github.com/berkayygocer" class="btn btn-secondary" target="_blank" rel="noopener">GitHub</a>
+          <!-- TODO: replace # with your LinkedIn profile URL -->
+          <a href="#" class="btn btn-secondary" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
       </div>
+
+      <figure class="hero-visual">
+        <canvas id="arm-canvas" aria-label="Interactive robot arm that follows the mouse using inverse kinematics"></canvas>
+        <figcaption id="arm-readout">Move your mouse here — the arm solves inverse kinematics in real time.</figcaption>
+      </figure>
     </div>
   </header>
 
   <main>
 
-    <!-- About + skills -->
-    <section id="about" class="section">
-      <div class="container">
-        <p class="section-label">01 — About</p>
-        <h2 class="section-title">What I work with</h2>
-        <div class="skills-grid">
-          <div class="skill-card">
-            <h3>Programming</h3>
-            <p>Python · NumPy · Matplotlib · pytest</p>
-          </div>
-          <div class="skill-card">
-            <h3>Robotics</h3>
-            <p>Forward &amp; inverse kinematics · ROS 2 (learning)</p>
-          </div>
-          <div class="skill-card">
-            <h3>Tools</h3>
-            <p>Git · GitHub · Linux terminal · VS Code</p>
-          </div>
-          <div class="skill-card">
-            <h3>Engineering</h3>
-            <p>Mechatronic design · Production engineering · Power BI</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects -->
+    <!-- ===== Projects ===== -->
     <section id="projects" class="section">
       <div class="container">
-        <p class="section-label">02 — Projects</p>
+        <p class="section-label">01 — Projects</p>
         <h2 class="section-title">Things I've built</h2>
 
-        <!-- Featured project: wide card with demo -->
-        <article class="project featured">
-          <img src="https://raw.githubusercontent.com/berkayygocer/inverse-kinematics-3dof/main/demo_figure8.gif"
-               alt="3-DOF robot arm tracking a figure-8 path, with live joint-angle plots"
-               loading="lazy">
-          <div class="project-body">
-            <p class="project-type">Featured project</p>
-            <h3>Inverse Kinematics of a 3-DOF Robot Arm</h3>
-            <p>
-              Closed-form forward and inverse kinematics solver with elbow-up and
-              elbow-down solutions and workspace checks. Validated against forward
-              kinematics with unit tests on 400 random poses, and visualized as a 3D
-              animation with live joint-angle plots.
-            </p>
-            <ul class="tags">
-              <li>Python</li><li>NumPy</li><li>Matplotlib</li><li>pytest</li>
-            </ul>
-            <a href="https://github.com/berkayygocer/inverse-kinematics-3dof" class="link">View code →</a>
-          </div>
-        </article>
-
         <div class="projects-grid">
+
           <article class="project">
+            <a href="https://github.com/berkayygocer/inverse-kinematics-3dof" target="_blank" rel="noopener" class="project-media">
+              <img src="https://raw.githubusercontent.com/berkayygocer/inverse-kinematics-3dof/main/demo_figure8.gif"
+                   alt="3-DOF robot arm tracking a figure-8 path, with live joint-angle plots" loading="lazy">
+            </a>
+            <div class="project-body">
+              <p class="project-type">Robotics · Kinematics</p>
+              <h3>Inverse Kinematics of a 3-DOF Robot Arm</h3>
+              <p>Closed-form FK/IK solver with elbow-up and elbow-down solutions and workspace checks.
+                 Validated against forward kinematics with unit tests on 400 random poses.</p>
+              <ul class="tags">
+                <li>Python</li><li>NumPy</li><li>Matplotlib</li><li>pytest</li>
+              </ul>
+              <a href="https://github.com/berkayygocer/inverse-kinematics-3dof" class="link" target="_blank" rel="noopener">View code →</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <!-- TODO: replace this placeholder with a photo: <img src="images/ball-launcher.jpg" alt="..."> -->
+            <div class="project-media placeholder">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>
+              <span>Photos coming soon</span>
+            </div>
             <div class="project-body">
               <p class="project-type">Graduation project · In progress</p>
               <h3>Goalkeeper Training Ball Launcher</h3>
-              <p>Team project: a ball-throwing machine with a pan-tilt launcher head for goalkeeper training.</p>
-              <ul class="tags"><li>Mechatronic design</li><li>Pan-tilt</li></ul>
+              <p>Team project: a ball-throwing machine with a pan-tilt launcher head that aims shots for goalkeeper training.</p>
+              <ul class="tags">
+                <li>Mechatronic design</li><li>Pan-tilt control</li><li>Teamwork</li>
+              </ul>
             </div>
           </article>
 
           <article class="project">
+            <div class="project-media placeholder">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+              <span>Photos coming soon</span>
+            </div>
             <div class="project-body">
               <p class="project-type">Team project · In progress</p>
               <h3>Solar Tracking System</h3>
-              <p>Multidisciplinary design project with mechanical and industrial engineering students.</p>
-              <ul class="tags"><li>Mechatronics</li><li>Teamwork</li></ul>
+              <p>Multidisciplinary design project with mechanical and industrial engineering students: a system that keeps a panel facing the sun.</p>
+              <ul class="tags">
+                <li>Mechatronics</li><li>Control</li><li>Teamwork</li>
+              </ul>
             </div>
           </article>
 
           <article class="project">
+            <div class="project-media placeholder">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg>
+              <span>berkayygocer.github.io</span>
+            </div>
             <div class="project-body">
               <p class="project-type">Web</p>
               <h3>This Website</h3>
-              <p>Built from scratch with HTML and CSS, version-controlled with Git and hosted on GitHub Pages.</p>
-              <ul class="tags"><li>HTML</li><li>CSS</li><li>Git</li></ul>
-              <a href="https://github.com/berkayygocer/berkayygocer.github.io" class="link">View code →</a>
+              <p>Hand-written HTML, CSS and JavaScript — including the live inverse kinematics arm at the top of the page. Hosted on GitHub Pages.</p>
+              <ul class="tags">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li>
+              </ul>
+              <a href="https://github.com/berkayygocer/berkayygocer.github.io" class="link" target="_blank" rel="noopener">View code →</a>
             </div>
           </article>
+
         </div>
       </div>
     </section>
 
-    <!-- Experience timeline -->
+    <!-- ===== Experience ===== -->
     <section id="experience" class="section">
       <div class="container">
-        <p class="section-label">03 — Experience</p>
+        <p class="section-label">02 — Experience</p>
         <h2 class="section-title">Where I've worked</h2>
-        <ol class="timeline">
-          <li>
-            <h3>Production Engineering Intern (part-time) <span>· Bosch</span></h3>
-            <ul>
-              <li>Support the production engineering team on a high-volume product line.</li>
-              <li>Prepared the work instruction for an acoustic noise-monitoring system and its rollout to other areas.</li>
-              <li>Maintain the production team's meeting data that feeds a Power BI report.</li>
-            </ul>
-          </li>
-          <li>
-            <h3>Intern <span>· Baykar</span></h3>
-            <ul>
-              <li>Internship at Türkiye's leading UAV manufacturer.</li>
-            </ul>
-          </li>
-          <li>
-            <h3>Workshop Intern</h3>
-            <ul>
-              <li>Hands-on manufacturing and workshop practice.</li>
-            </ul>
-          </li>
-        </ol>
 
-        <div class="education">
-          <h3>B.Sc. Mechatronics Engineering <span>· Yıldız Technical University</span></h3>
-          <p>100% English-medium program · Final year</p>
+        <div class="experience-grid">
+          <ol class="timeline">
+            <!-- TODO: add dates, e.g. <p class="date">Sep 2026 – Present</p> -->
+            <li>
+              <h3>Production Engineering Intern <span>· Bosch</span></h3>
+              <p class="date">Part-time</p>
+              <ul>
+                <li>Support the production engineering team on a high-volume product line.</li>
+                <li>Prepared the work instruction for an acoustic noise-monitoring system and its rollout to other areas.</li>
+                <li>Maintain the team's meeting data that feeds a Power BI report.</li>
+              </ul>
+            </li>
+            <li>
+              <h3>Intern <span>· Baykar</span></h3>
+              <ul>
+                <li>Internship at Türkiye's leading UAV manufacturer.</li>
+              </ul>
+            </li>
+            <li>
+              <h3>Workshop Intern</h3>
+              <ul>
+                <li>Hands-on manufacturing and workshop practice.</li>
+              </ul>
+            </li>
+          </ol>
+
+          <aside class="side-cards">
+            <div class="info-card">
+              <p class="card-label">Education</p>
+              <h3>B.Sc. Mechatronics Engineering</h3>
+              <p>Yıldız Technical University</p>
+              <p class="muted">100% English-medium · Final year</p>
+            </div>
+            <div class="info-card">
+              <p class="card-label">Toolbox</p>
+              <ul class="tags">
+                <li>Python</li><li>NumPy</li><li>Matplotlib</li><li>pytest</li>
+                <li>Git</li><li>Linux</li><li>HTML/CSS/JS</li><li>Power BI</li>
+              </ul>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
+    <!-- ===== Currently learning ===== -->
+    <section id="learning" class="section">
+      <div class="container">
+        <p class="section-label">03 — Roadmap</p>
+        <h2 class="section-title">Currently learning</h2>
+        <div class="roadmap">
+          <div class="step done">
+            <span class="step-status">Done</span>
+            <h3>Kinematics</h3>
+            <p>Forward and inverse kinematics of a 3-DOF arm.</p>
+          </div>
+          <div class="step active">
+            <span class="step-status">Next</span>
+            <h3>Perception</h3>
+            <p>Image segmentation with OpenCV.</p>
+          </div>
+          <div class="step">
+            <span class="step-status">Planned</span>
+            <h3>Machine Learning</h3>
+            <p>Object detection with YOLO and PyTorch.</p>
+          </div>
+          <div class="step">
+            <span class="step-status">Planned</span>
+            <h3>Motion Planning</h3>
+            <p>ROS 2, Gazebo and MoveIt 2.</p>
+          </div>
+          <div class="step">
+            <span class="step-status">Planned</span>
+            <h3>Physical AI</h3>
+            <p>Robot learning in simulation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
     <section id="contact" class="section contact">
       <div class="container">
         <p class="section-label">04 — Contact</p>
-        <h2 class="section-title">Let's connect</h2>
+        <h2 class="section-title">Let's build something</h2>
         <p class="contact-text">
-          I'm looking for opportunities in robotics and AI. Feel free to reach out.
+          I'm looking for opportunities in robotics and AI — internships, research and junior roles.
         </p>
         <div class="hero-buttons center">
-          <a href="https://github.com/berkayygocer" class="btn btn-primary">GitHub</a>
-          <a href="#" class="btn btn-secondary">LinkedIn</a>
+          <!-- TODO: replace # with your LinkedIn profile URL -->
+          <a href="#" class="btn btn-primary" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          <a href="https://github.com/berkayygocer" class="btn btn-secondary" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </section>
@@ -183,9 +237,10 @@
 
   <footer class="footer">
     <div class="container">
-      <p>© 2026 Berkay Göçer · Built with HTML &amp; CSS</p>
+      <p>© 2026 Berkay Göçer · Hand-built with HTML, CSS &amp; JavaScript</p>
     </div>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
