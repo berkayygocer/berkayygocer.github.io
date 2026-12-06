@@ -1,101 +1,396 @@
-/* Base settings for the whole page */
-body {
-  font-family: system-ui, sans-serif;
-  background: #0f172a;
-  color: #e2e8f0;
-  line-height: 1.6;
-  margin: 0;
+/* ================================================================
+   1) Design tokens: colors and sizes used across the whole site
+   ================================================================ */
+:root {
+  --bg: #0b1120;
+  --surface: #111a2e;
+  --surface-hover: #16213a;
+  --border: #1f2a44;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-2: #2dd4bf;
+  --radius: 14px;
+  --max-width: 1080px;
 }
 
-/* Keep content centered at a readable width */
-header, main, footer {
-  max-width: 760px;
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;   /* menu links scroll smoothly */
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Every section's content is centered inside this box */
+.container {
+  max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 24px;
 }
 
-header {
-  padding-top: 64px;
-  padding-bottom: 32px;
+/* ================================================================
+   2) Navigation bar
+   ================================================================ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11, 17, 32, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
 }
 
-h1 {
-  font-size: 2.5rem;
-  margin-bottom: 0;
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
 }
 
-.subtitle {
-  color: #94a3b8;
-  margin-top: 4px;
+.logo {
+  font-weight: 700;
+  font-size: 1.25rem;
 }
 
-nav a {
-  color: #38bdf8;
-  margin-right: 16px;
-  text-decoration: none;
+.logo span {
+  color: var(--accent);
 }
 
-nav a:hover {
-  text-decoration: underline;
-}
-
-h2 {
-  border-bottom: 1px solid #334155;
-  padding-bottom: 8px;
-  margin-top: 48px;
-}
-
-/* Project cards */
-.card {
-  background: #1e293b;
-  border-radius: 12px;
-  padding: 16px 20px;
-  margin-bottom: 20px;
-}
-
-.card h3 {
-  margin-top: 0;
-}
-
-.card img {
-  width: 100%;
-  border-radius: 8px;
-  margin-bottom: 12px;
-  display: block;
-}
-
-/* Technology tags */
-.tags {
+.nav-links {
+  display: flex;
+  gap: 28px;
   list-style: none;
+  margin: 0;
   padding: 0;
-  margin: 12px 0;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+/* ================================================================
+   3) Hero section
+   ================================================================ */
+.hero {
+  padding: 120px 0 100px;
+}
+
+.eyebrow {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+
+.hero h1 {
+  font-size: clamp(2.8rem, 7vw, 4.5rem);
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.hero-title {
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-weight: 600;
+  color: var(--muted);
+  margin: 12px 0 24px;
+  max-width: 760px;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.hero-text {
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.hero-buttons.center {
+  justify-content: center;
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #04131f;
+}
+
+.btn-secondary {
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: var(--surface);
+}
+
+/* ================================================================
+   4) Sections (shared styles)
+   ================================================================ */
+.section {
+  padding: 80px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-label {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--accent);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin: 4px 0 40px;
+  letter-spacing: -0.01em;
+}
+
+/* ================================================================
+   5) Skills
+   ================================================================ */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.skill-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.skill-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.skill-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ================================================================
+   6) Projects
+   ================================================================ */
+.project {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.project:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+/* Featured project: image on the left, text on the right */
+.project.featured {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  margin-bottom: 24px;
+}
+
+.project.featured img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;   /* show the whole GIF, never crop it */
+  display: block;
+  background: #0f172a;
+}
+
+.project-body {
+  padding: 24px;
+}
+
+.project-type {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--accent-2);
+  font-size: 0.8rem;
+  margin: 0 0 8px;
+}
+
+.project h3 {
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+}
+
+.project p {
+  color: var(--muted);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
 }
 
 .tags li {
-  background: #0f172a;
-  color: #94a3b8;
-  font-size: 0.85rem;
-  padding: 2px 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  color: var(--accent);
+  background: rgba(56, 189, 248, 0.1);
+  padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid #334155;
 }
 
-.card-link {
-  color: #38bdf8;
-  text-decoration: none;
-  font-weight: 500;
+.link {
+  color: var(--accent);
+  font-weight: 600;
 }
 
-.card-link:hover {
+.link:hover {
   text-decoration: underline;
 }
 
-footer {
-  color: #64748b;
-  font-size: 0.85rem;
-  padding-top: 48px;
+/* ================================================================
+   7) Experience timeline
+   ================================================================ */
+.timeline {
+  list-style: none;
+  padding: 0 0 0 24px;
+  margin: 0;
+  border-left: 2px solid var(--border);
+}
+
+.timeline > li {
+  position: relative;
   padding-bottom: 32px;
+}
+
+/* The dot on the timeline line */
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+
+.timeline h3,
+.education h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.timeline h3 span,
+.education h3 span {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.timeline ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.education {
+  margin-top: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+}
+
+.education p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* ================================================================
+   8) Contact and footer
+   ================================================================ */
+.contact {
+  text-align: center;
+}
+
+.contact-text {
+  color: var(--muted);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* ================================================================
+   9) Mobile: stack things vertically on small screens
+   ================================================================ */
+@media (max-width: 760px) {
+  .nav-links {
+    gap: 16px;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+  }
+
+  .hero {
+    padding: 72px 0 64px;
+  }
+
+  .project.featured {
+    grid-template-columns: 1fr;
+  }
 }
