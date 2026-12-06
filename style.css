@@ -1,4 +1,4 @@
-/* Tüm sayfa için temel ayarlar */
+/* Base settings for the whole page */
 body {
   font-family: system-ui, sans-serif;
   background: #0f172a;
@@ -7,8 +7,8 @@ body {
   margin: 0;
 }
 
-/* İçeriği ortada, okunabilir genişlikte tut */
-header, main {
+/* Keep content centered at a readable width */
+header, main, footer {
   max-width: 760px;
   margin: 0 auto;
   padding: 0 24px;
@@ -45,14 +45,57 @@ h2 {
   margin-top: 48px;
 }
 
-/* Proje kartları */
+/* Project cards */
 .card {
   background: #1e293b;
   border-radius: 12px;
   padding: 16px 20px;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .card h3 {
   margin-top: 0;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+/* Technology tags */
+.tags {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags li {
+  background: #0f172a;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid #334155;
+}
+
+.card-link {
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+footer {
+  color: #64748b;
+  font-size: 0.85rem;
+  padding-top: 48px;
+  padding-bottom: 32px;
 }
