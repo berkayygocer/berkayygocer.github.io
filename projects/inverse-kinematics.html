@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inverse Kinematics of a 3-DOF Robot Arm | Berkay Göçer</title>
+  <meta name="description" content="Closed-form forward and inverse kinematics of a 3-DOF robot arm in Python, with unit tests and a 3D animation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">BG<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#learning">Learning</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="detail">
+    <div class="container">
+      <a href="../index.html#projects" class="back-link">← All projects</a>
+
+      <p class="project-type">Robotics software · Kinematics</p>
+      <h1>Inverse Kinematics of a 3-DOF Robot Arm</h1>
+      <p class="lead">
+        A closed-form forward and inverse kinematics solver for a 3-DOF arm, validated with unit tests
+        and visualized as a 3D animation with live joint-angle plots.
+      </p>
+
+      <img class="detail-media" src="https://raw.githubusercontent.com/berkayygocer/inverse-kinematics-3dof/main/demo_figure8.gif"
+           alt="3-DOF robot arm tracking a figure-8 path, with live joint-angle plots">
+
+      <div class="detail-grid">
+        <article class="prose">
+          <h2>The problem</h2>
+          <p>
+            A robot is usually told <em>where</em> its hand should go, not how each motor should turn.
+            Inverse kinematics answers that question: given a target point (x, y, z), find the joint
+            angles that put the end-effector there. The arm has a rotating base (θ1), a shoulder (θ2)
+            and an elbow (θ3).
+          </p>
+
+          <h2>Approach</h2>
+          <p>The key idea is to split the 3D problem into two 2D problems.</p>
+          <p><strong>1. Top view.</strong> Only the base angle matters:</p>
+          <div class="formula">θ1 = atan2(y, x)</div>
+          <p><strong>2. Side view.</strong> The arm becomes a planar 2-link chain reaching the point (r, s):</p>
+          <div class="formula">r = √(x² + y²)        s = z − L1</div>
+          <p><strong>3. Elbow angle</strong> from the law of cosines. If |D| &gt; 1 the target is out of reach; the ± sign selects elbow-up or elbow-down:</p>
+          <div class="formula">D  = (r² + s² − L2² − L3²) / (2·L2·L3)
+θ3 = atan2(±√(1 − D²), D)</div>
+          <p><strong>4. Shoulder angle:</strong></p>
+          <div class="formula">θ2 = atan2(s, r) − atan2(L3·sin θ3, L2 + L3·cos θ3)</div>
+
+          <h2>Validation</h2>
+          <p>
+            Every IK result is fed back into forward kinematics to check that the arm really reaches the
+            target. A <code>pytest</code> suite repeats this on 400 random reachable poses for both elbow
+            configurations, and checks that unreachable targets raise a clear error.
+          </p>
+
+          <h2>Visualization</h2>
+          <p>
+            <code>animate.py</code> makes the arm follow a figure-8, circle or square path, solving IK for
+            every frame. A second panel plots the three joint angles over time, which shows how the
+            motors would actually move. The live arm at the top of my homepage runs the same math in
+            JavaScript.
+          </p>
+
+          <h2>What I learned</h2>
+          <ul>
+            <li>Deriving closed-form IK by decomposing a 3D chain into top-view and side-view problems.</li>
+            <li>Why <code>atan2</code> is used instead of <code>atan</code>, and how floating-point error appears in robotics code.</li>
+            <li>Handling multiple IK solutions and unreachable targets.</li>
+            <li>Verifying a new algorithm against a trusted one with automated tests.</li>
+          </ul>
+
+          <h2>Next steps</h2>
+          <ul>
+            <li>Joint limits and choosing the solution closest to the current pose.</li>
+            <li>Smooth trajectory generation between waypoints.</li>
+            <li>Port the solver to ROS 2 and drive a simulated arm in Gazebo.</li>
+          </ul>
+        </article>
+
+        <aside class="facts">
+          <dl>
+            <div><dt>Type</dt><dd>Personal project</dd></div>
+            <div><dt>Robot</dt><dd>3-DOF arm: base, shoulder, elbow</dd></div>
+            <div><dt>Stack</dt><dd>Python · NumPy · Matplotlib · pytest</dd></div>
+            <div><dt>Tests</dt><dd>5 unit tests · 400 random poses</dd></div>
+          </dl>
+          <a href="https://github.com/berkayygocer/inverse-kinematics-3dof" class="btn btn-primary" target="_blank" rel="noopener">View code on GitHub</a>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Berkay Göçer · Hand-built with HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+
+</body>
+</html>

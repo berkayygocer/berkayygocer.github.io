@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obstacle-Avoiding Robot | Berkay Göçer</title>
+  <meta name="description" content="An autonomous mobile robot that detects obstacles with an ultrasonic sensor and steers around them.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">BG<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#learning">Learning</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="detail">
+    <div class="container">
+      <a href="../index.html#projects" class="back-link">← All projects</a>
+
+      <p class="project-type">Autonomous robotics</p>
+      <h1>Obstacle-Avoiding Robot</h1>
+      <p class="lead">
+        An autonomous mobile robot that measures the distance ahead with an ultrasonic sensor and
+        steers around obstacles on its own.
+      </p>
+
+      <img class="detail-media render" src="../images/obstacle-robot.png"
+           alt="CAD render of the obstacle-avoiding mobile robot">
+
+      <div class="detail-grid">
+        <article class="prose">
+          <h2>Design</h2>
+          <ul>
+            <li>Three-tier chassis that separates the drive, the electronics and the top platform.</li>
+            <li>Two DC gear motors with wheels for differential drive: turning by running the wheels at different speeds.</li>
+            <li>Ultrasonic distance sensor at the front to detect obstacles.</li>
+          </ul>
+
+          <h2>How it works</h2>
+          <p>
+            The robot drives forward while continuously measuring the distance ahead. When an obstacle
+            comes closer than a set threshold, it stops, turns away and continues on a clear path.
+          </p>
+
+          <h2>My role</h2>
+          <ul>
+            <li>Designed the robot in CAD and manufactured it.</li>
+          </ul>
+
+          <!-- TODO: add photos of the real robot, the microcontroller you used,
+               a short video, and what you would improve next time -->
+        </article>
+
+        <aside class="facts">
+          <dl>
+            <div><dt>Type</dt><dd>University project</dd></div>
+            <div><dt>Sensing</dt><dd>Ultrasonic distance sensor</dd></div>
+            <div><dt>Drive</dt><dd>Two DC gear motors · differential drive</dd></div>
+            <div><dt>Tools</dt><dd>SolidWorks · Embedded C/C++</dd></div>
+          </dl>
+          <ul class="tags"><li>Sensors</li><li>Embedded</li><li>Manufacturing</li></ul>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Berkay Göçer · Hand-built with HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+
+</body>
+</html>
