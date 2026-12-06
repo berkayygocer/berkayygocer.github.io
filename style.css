@@ -1,0 +1,58 @@
+/* Tüm sayfa için temel ayarlar */
+body {
+  font-family: system-ui, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* İçeriği ortada, okunabilir genişlikte tut */
+header, main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+header {
+  padding-top: 64px;
+  padding-bottom: 32px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0;
+}
+
+.subtitle {
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+nav a {
+  color: #38bdf8;
+  margin-right: 16px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+h2 {
+  border-bottom: 1px solid #334155;
+  padding-bottom: 8px;
+  margin-top: 48px;
+}
+
+/* Proje kartları */
+.card {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+.card h3 {
+  margin-top: 0;
+}
