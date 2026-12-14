@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HelioSu — Dual-Axis Solar Tracker | Berkay Göçer</title>
+  <meta name="description" content="HelioSu: a dual-axis smart solar tracker for off-grid drip irrigation. Multidisciplinary team project led by Berkay Göçer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=2026-12-14b">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">BG<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#learning">Learning</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="detail">
+    <div class="container">
+      <a href="../index.html#projects" class="back-link">← All projects</a>
+
+      <p class="project-type">Multidisciplinary Design Project · Team leader</p>
+      <h1>HelioSu — Dual-Axis Solar Tracker</h1>
+      <p class="lead">
+        A smart solar tracker that follows the sun on two axes and powers drip irrigation only when the soil needs water.
+      </p>
+
+      <img class="detail-media" src="../images/helio/cover.jpg"
+           alt="HelioSu title slide with a 3D render of the dual-axis solar tracker">
+
+      <div class="detail-grid">
+        <article class="prose">
+          <h2>My role</h2>
+          <ul>
+            <li>Team leader of 7 students from mechatronics, mechanical and industrial engineering</li>
+            <li>System requirements (WP 1.1)</li>
+            <li>Sun-tracking and wind-stow software (WP 3.2)</li>
+          </ul>
+
+          <h2>How it works</h2>
+          <ul>
+            <li><strong>Tracking:</strong> sun position from the clock every minute, corrected by 4 light sensors</li>
+            <li><strong>Drives:</strong> worm-gear azimuth 60°–300°, linear-actuator tilt 0°–80°</li>
+            <li><strong>Safety:</strong> flat wind-stow position within 90 s at wind ≥ 14 m/s</li>
+            <li><strong>Irrigation:</strong> pump runs on soil-moisture and battery rules</li>
+          </ul>
+
+          <h2>Targets</h2>
+          <p>≥ 20% more energy than fixed panels · &lt; 2° tracking error · 20% less water than timer irrigation</p>
+
+          <h2>Inside the presentation</h2>
+          <div class="gallery">
+            <figure>
+              <img class="detail-media" src="../images/helio/architecture.jpg" alt="Slide: Power path and control path of the system" loading="lazy">
+              <figcaption>System architecture</figcaption>
+            </figure>
+            <figure>
+              <img class="detail-media" src="../images/helio/drive.jpg" alt="Slide: Tilt linear actuator and worm-gear azimuth drive" loading="lazy">
+              <figcaption>Two axes, two drives</figcaption>
+            </figure>
+            <figure>
+              <img class="detail-media" src="../images/helio/tracking.jpg" alt="Slide: Sun position from the clock, corrected by light sensors; wind stow, night and low-battery modes" loading="lazy">
+              <figcaption>Tracking control</figcaption>
+            </figure>
+            <figure>
+              <img class="detail-media" src="../images/helio/energy.jpg" alt="Slide: Tracker vs fixed panels on 15 July" loading="lazy">
+              <figcaption>Energy estimate</figcaption>
+            </figure>
+            <figure>
+              <img class="detail-media" src="../images/helio/objectives.jpg" alt="Slide: Five targets for the prototype" loading="lazy">
+              <figcaption>Measurable targets</figcaption>
+            </figure>
+            <figure>
+              <img class="detail-media" src="../images/helio/schedule.jpg" alt="Slide: CPM/PERT schedule with the critical path" loading="lazy">
+              <figcaption>16-week plan</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <aside class="facts">
+          <dl>
+            <div><dt>Course</dt><dd>Multidisciplinary Design Project · Yıldız Technical University</dd></div>
+            <div><dt>Role</dt><dd>Team leader</dd></div>
+            <div><dt>Team</dt><dd>7 students · 3 disciplines</dd></div>
+            <div><dt>System</dt><dd>4 × 110 Wp PV · ESP32 · LiFePO4 battery</dd></div>
+            <div><dt>Status</dt><dd>In progress · Fall 2026</dd></div>
+          </dl>
+          <ul class="tags"><li>Mechatronics</li><li>Control</li><li>Embedded</li><li>Project management</li></ul>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Berkay Göçer · Hand-built with HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+
+</body>
+</html>
