@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Obstacle-Avoiding Robot | Berkay Göçer</title>
-  <meta name="description" content="An autonomous mobile robot that detects obstacles with an ultrasonic sensor and steers around them.">
+  <title>Light-Seeking Catapult Robot | Berkay Göçer</title>
+  <meta name="description" content="Arduino robot that avoids obstacles with an ultrasonic sensor, finds a lit lamp with an LDR and launches a ball at the target with its own catapult. Includes an interactive 3D simulation.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -28,48 +28,100 @@
     <div class="container">
       <a href="../index.html#projects" class="back-link">← All projects</a>
 
-      <p class="project-type">Autonomous robotics</p>
-      <h1>Obstacle-Avoiding Robot</h1>
+      <p class="project-type">Introduction to Mechatronics · Team project</p>
+      <h1>Light-Seeking Catapult Robot</h1>
       <p class="lead">
-        An autonomous mobile robot that measures the distance ahead with an ultrasonic sensor and
-        steers around obstacles on its own.
+        An Arduino robot that avoids obstacles with an ultrasonic sensor, finds a lit lamp with a light
+        sensor, stops at the right distance and launches a ball at the target with its own catapult.
       </p>
 
-      <img class="detail-media render" src="../images/obstacle-robot-wired.png"
-           alt="CAD render of the obstacle-avoiding mobile robot">
+      <a href="../presentations/catapult-robot-sim.html" class="detail-media-link">
+        <img class="detail-media" src="../images/catapult/robot.jpg"
+             alt="3D model of the robot: three acrylic tiers with motors, Arduino, batteries, sensors and a wooden catapult on top">
+        <span class="play-badge">Try the 3D simulation ▶</span>
+      </a>
 
       <div class="detail-grid">
         <article class="prose">
-          <h2>Design</h2>
+          <h2>What it does</h2>
           <ul>
-            <li>Three-tier chassis that separates the drive, the electronics and the top platform.</li>
-            <li>Two DC gear motors with wheels for differential drive: turning by running the wheels at different speeds.</li>
-            <li>Ultrasonic distance sensor at the front to detect obstacles.</li>
+            <li><strong>Obstacle avoidance:</strong> drives forward while the ultrasonic sensor measures the
+                distance ahead; when something gets too close it reverses, turns and carries on.</li>
+            <li><strong>Light hunt:</strong> one of the lamps in the corners of the arena is switched on.
+                The robot finds it, drives to it and fires the catapult at the target ring around the lamp.</li>
           </ul>
 
-          <h2>How it works</h2>
+          <h2>How the light hunt works</h2>
+          <ol>
+            <li><strong>Scan:</strong> the robot turns once on the spot and remembers the direction where the
+                LDR reads the most light.</li>
+            <li><strong>Drive:</strong> it turns to that direction and drives towards the light while the
+                ultrasonic sensor keeps watching ahead.</li>
+            <li><strong>Lamp or obstacle?</strong> If the sensor reaches the stopping distance and the light
+                reading is high, the object ahead is the lamp. If something is close but the light is low,
+                it is an obstacle: the robot backs up, turns and goes around it.</li>
+            <li><strong>Aim and fire:</strong> the catapult always throws with the same force, so the robot
+                controls the distance instead: it stops where the catapult's range lands the ball on the
+                target, then fires. If it misses, it adjusts and tries again.</li>
+          </ol>
+
+          <h2>Hardware</h2>
+          <div class="split">
+            <div>
+              <p>Three acrylic tiers on brass standoffs:</p>
+              <ul>
+                <li><strong>Bottom:</strong> two TT gear motors with wheels (differential drive), caster ball,
+                    HC-SR04 ultrasonic sensor, motor driver and breadboard</li>
+                <li><strong>Middle:</strong> Arduino Uno with shield, 2 × 18650 Li-ion cells, LDR light-sensor module</li>
+                <li><strong>Top:</strong> catapult built from popsicle sticks and rubber bands; a sponge stopper sets
+                    the release angle</li>
+              </ul>
+            </div>
+            <figure>
+              <img class="detail-media" src="../images/catapult/real-robot.jpg"
+                   alt="Photo of the real robot: three acrylic tiers, ultrasonic sensor, battery holder, Arduino with jumper wires and the wooden catapult on top" loading="lazy">
+              <figcaption>The real robot</figcaption>
+            </figure>
+          </div>
+
+          <h2>3D simulation</h2>
           <p>
-            The robot drives forward while continuously measuring the distance ahead. When an obstacle
-            comes closer than a set threshold, it stops, turns away and continues on a clear path.
+            The robot also runs in an interactive Three.js simulation: drive it with the keyboard, switch to
+            obstacle-avoidance or light-hunt mode, change the catapult's power and angle, and watch the sonar
+            beam, the live LDR reading and the serial-monitor output. The exploded view separates the tiers
+            and labels every part.
           </p>
+          <div class="gallery">
+            <figure>
+              <img class="detail-media" src="../images/catapult/exploded.jpg" alt="Exploded view of the robot with labelled parts" loading="lazy">
+              <figcaption>Exploded view with labelled parts</figcaption>
+            </figure>
+            <figure>
+              <img class="detail-media" src="../images/catapult/arena.jpg" alt="Arena with obstacles, four corner lamps and target rings; one lamp is lit" loading="lazy">
+              <figcaption>Arena: obstacles, corner lamps and targets</figcaption>
+            </figure>
+            <figure>
+              <img class="detail-media" src="../images/catapult/simulator.jpg" alt="Simulator screen with distance, speed, hits and LDR reading, serial monitor and controls" loading="lazy">
+              <figcaption>Simulator: sensor readings, serial monitor and driving modes</figcaption>
+            </figure>
+          </div>
 
           <h2>My role</h2>
           <ul>
             <li>Designed the robot in CAD and manufactured it.</li>
           </ul>
-
-          <!-- TODO: add photos of the real robot, the microcontroller you used,
-               a short video, and what you would improve next time -->
         </article>
 
         <aside class="facts">
           <dl>
-            <div><dt>Type</dt><dd>University project</dd></div>
-            <div><dt>Sensing</dt><dd>Ultrasonic distance sensor</dd></div>
-            <div><dt>Drive</dt><dd>Two DC gear motors · differential drive</dd></div>
-            <div><dt>Tools</dt><dd>SolidWorks · Embedded C/C++</dd></div>
+            <div><dt>Course</dt><dd>Introduction to Mechatronics · Yıldız Technical University</dd></div>
+            <div><dt>Controller</dt><dd>Arduino Uno</dd></div>
+            <div><dt>Sensors</dt><dd>HC-SR04 ultrasonic · LDR light sensor</dd></div>
+            <div><dt>Drive</dt><dd>2 × TT gear motors · differential drive</dd></div>
+            <div><dt>Power</dt><dd>2 × 18650 Li-ion</dd></div>
           </dl>
-          <ul class="tags"><li>Sensors</li><li>Embedded</li><li>Manufacturing</li></ul>
+          <ul class="tags"><li>Arduino</li><li>Sensors</li><li>Autonomy</li><li>Three.js</li></ul>
+          <a href="../presentations/catapult-robot-sim.html" class="btn btn-primary">Open 3D simulation</a>
         </aside>
       </div>
     </div>

@@ -885,3 +885,19 @@ body.lb-open { overflow: hidden; }
   .lb-next { right: calc(50% - 56px); }
   .lb-img { max-height: calc(100vh - 170px); }
 }
+.prose ol { padding-left: 22px; }
+.prose ol li { margin-bottom: 6px; }
+
+/* Text next to a portrait photo */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 24px;
+  align-items: start;
+}
+.split figure { margin: 0; }
+.split figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
+@media (max-width: 680px) {
+  .split { grid-template-columns: 1fr; }
+  .split figure { max-width: 320px; }
+}

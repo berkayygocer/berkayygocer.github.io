@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catapult Robot · 3D Simulation | Berkay Göçer</title>
+<meta name="description" content="3D model and driving simulation of an Arduino robot with an ultrasonic sensor, an LDR and a popsicle-stick catapult: manual, obstacle-avoidance and light-hunt modes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--scene:light-dark(#e6e8ec,#1b1e24);--panel:light-dark(rgba(255,255,255,.9),rgba(22,25,31,.9));--ink:light-dark(#14161a,#eef0f3);--mute:light-dark(#5b616b,#a3a9b3);--line:light-dark(#d5d8de,#323741);--acc:#f5c400;--accInk:#14161a;--hot:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--scene);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+h1{font:600 clamp(20px,2.4vw,28px)/1.1 "Space Grotesk",Inter,sans-serif;margin:0 0 4px}
+button,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{position:fixed;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hud{position:absolute;left:12px;top:12px;padding:14px 16px;width:min(320px,calc(100% - 24px))}
+.hud p{margin:0;color:var(--mute);font-size:13px}
+.back{display:inline-block;font-size:13px;color:var(--mute);text-decoration:none;margin-bottom:6px}
+.back:hover{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+#ldr{display:flex;align-items:center;gap:8px}
+#ldrBar{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+#ldrBar i{display:block;height:100%;width:0;background:var(--acc)}
+#state{margin-top:8px;font-size:14px;color:var(--ink)}
+.stats div{font-size:13px;color:var(--mute)}
+.stats b{display:block;font:600 22px/1.1 "Space Grotesk",sans-serif;color:var(--ink)}
+#dist.near{color:var(--hot)}
+.serial{position:absolute;right:12px;top:12px;width:320px;padding:10px 12px;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace}
+.serial div:first-child{font:500 13px Inter,sans-serif;color:var(--mute);margin-bottom:4px}
+#log{white-space:pre;overflow:hidden;height:7.3em;color:#2fa34f}
+.bottom{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:12px;pointer-events:none}
+.bottom>*{pointer-events:auto}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:10px 12px;max-width:820px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;padding:0 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--scene)}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--scene)}
+#fire{background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label.rng{display:grid;font-size:13px;color:var(--mute);gap:0}
+label.rng span b{color:var(--ink)}
+input[type=range]{width:130px;accent-color:#c99f00;height:28px}
+.keys{font-size:13px;color:var(--mute);flex-basis:100%;margin:0}
+.pad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:6px;padding:8px}
+.pad button{border:1px solid var(--line);border-radius:10px;background:none;font-size:20px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad button.on{background:var(--acc);color:var(--accInk)}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;transform:translate(-50%,-100%);background:var(--ink);color:var(--scene);font-size:13px;font-weight:500;padding:3px 8px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .25s}
+.lb::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+.toast{position:absolute;left:50%;top:22%;transform:translate(-50%,0);font:600 34px "Space Grotesk",sans-serif;color:var(--accInk);background:var(--acc);padding:6px 18px;border-radius:12px;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,-10px)}
+@media(max-width:760px){.serial{display:none}.bottom{flex-direction:column;align-items:stretch}.pad{align-self:flex-end}.keys{display:none}input[type=range]{width:110px}}
+</style>
+</head>
+<body>
+<div id="stage"><div id="wait">Loading 3D scene…</div></div>
+<div id="labels"></div>
+<div class="toast" id="toast">Hit!</div>
+
+<div class="hud panel">
+  <a class="back" href="../projects/obstacle-avoiding-robot.html">← Project page</a>
+  <h1>Catapult robot</h1>
+  <p>3D model of our robot: HC-SR04, Arduino, LDR, 2× 18650 cells, TT motors and a popsicle-stick catapult.</p>
+  <div class="stats">
+    <div>Distance<b id="dist">–</b></div>
+    <div>Speed<b id="spd">0</b></div>
+    <div>Hits<b id="score">0/0</b></div>
+    <div>Light (LDR)<b id="ldr"><span id="ldrV">0</span><span id="ldrBar"><i></i></span></b></div>
+  </div>
+  <div id="state"></div>
+</div>
+
+<div class="serial panel"><div>Serial monitor · 9600 baud</div><div id="log"></div></div>
+
+<div class="bottom">
+  <div class="bar panel">
+    <div class="seg" role="group" aria-label="Driving mode">
+      <button id="mManual" aria-pressed="false">Manual</button>
+      <button id="mAuto" aria-pressed="false">Autonomous</button>
+      <button id="mHunt" aria-pressed="true">Light hunt</button>
+    </div>
+    <button class="btn" id="fire">Fire</button>
+    <label class="rng"><span>Power <b id="pv">290</b> cm/s</span><input id="power" type="range" min="200" max="450" step="10" value="290"></label>
+    <label class="rng"><span>Angle <b id="av">40</b>°</span><input id="angle" type="range" min="20" max="65" step="1" value="40"></label>
+    <button class="btn" id="explode" aria-pressed="false">Exploded view</button>
+    <button class="btn" id="follow" aria-pressed="true">Follow camera</button>
+    <button class="btn" id="reset">Reset</button>
+    <p class="keys">W A S D / arrows: drive · Space: fire · M: change mode · H: light hunt · E: exploded view · drag: rotate camera</p>
+  </div>
+  <div class="pad panel" aria-label="Direction keys">
+    <span></span><button data-k="f" aria-label="Forward">▲</button><span></span>
+    <button data-k="l" aria-label="Turn left">◀</button><button data-k="b" aria-label="Reverse">▼</button><button data-k="r" aria-label="Turn right">▶</button>
+  </div>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+{
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+$('wait').remove();
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, 1, 1, 3000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.maxPolarAngle = Math.PI*0.49; controls.minDistance = 25; controls.maxDistance = 600;
+
+// theme (follows the system light/dark setting)
+const probe = document.createElement('div'); probe.style.cssText='position:absolute;width:0;height:0;background:var(--scene)'; document.body.appendChild(probe);
+function applyTheme(){ const c = new THREE.Color(getComputedStyle(probe).backgroundColor); scene.background = c; scene.fog = new THREE.Fog(c, 450, 1100); }
+applyTheme();
+new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const mq = matchMedia('(prefers-color-scheme: dark)'); mq.addEventListener?.('change', applyTheme);
+
+// lights
+const hemi = new THREE.HemisphereLight(0xffffff, 0x9aa0aa, 1.1); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 2.0);
+sun.position.set(120, 260, 90); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, {left:-220,right:220,top:220,bottom:-220,near:10,far:700});
+sun.shadow.bias = -0.0005;
+scene.add(sun);
+
+// materials
+const M = (c,o={}) => new THREE.MeshStandardMaterial({color:c, roughness:.6, ...o});
+const mat = {
+  acrylic: M(0xf4f6f8,{roughness:.25,transparent:true,opacity:.82}),
+  brass: M(0xc9a24a,{metalness:.85,roughness:.3}),
+  tire: M(0x1b1b1d,{roughness:.9}),
+  yellow: M(0xf5c400,{roughness:.45}),
+  motor: M(0xf0c419,{roughness:.5}),
+  white: M(0xf2f2ee),
+  metal: M(0xc8ccd2,{metalness:.9,roughness:.25}),
+  dark: M(0x18191c,{roughness:.5}),
+  pcbBlue: M(0x1f5fb0),
+  uno: M(0x0a6e86,{roughness:.45}),
+  green: M(0x1f9a55),
+  red: M(0xb8262d),
+  cell: M(0x2e9e44,{roughness:.35}),
+  wood: M(0xdcc08f,{roughness:.85}),
+  sponge: M(0xf19bb8,{roughness:1}),
+  tape: M(0xefe7d3,{roughness:.8,side:THREE.DoubleSide}),
+  ledR: new THREE.MeshStandardMaterial({color:0xff3030,emissive:0xff1a1a,emissiveIntensity:2.2}),
+  ledG: new THREE.MeshStandardMaterial({color:0x40ff70,emissive:0x20ff50,emissiveIntensity:1.8}),
+  ball: M(0xff7a1a,{roughness:.4}),
+};
+function mesh(geo, m, parent, x=0,y=0,z=0){ const o = new THREE.Mesh(geo,m); o.position.set(x,y,z); o.castShadow = o.receiveShadow = true; parent.add(o); return o; }
+const box = (w,h,d,m,p,x,y,z) => mesh(new THREE.BoxGeometry(w,h,d),m,p,x,y,z);
+const cylY = (r,h,m,p,x,y,z,seg=20) => mesh(new THREE.CylinderGeometry(r,r,h,seg),m,p,x,y,z);
+function cylX(r,h,m,p,x,y,z,seg=24){ const o=cylY(r,h,m,p,x,y,z,seg); o.rotation.z=Math.PI/2; return o; }
+function cylZ(r,h,m,p,x,y,z,seg=24){ const o=cylY(r,h,m,p,x,y,z,seg); o.rotation.x=Math.PI/2; return o; }
+
+// ================= ROBOT (1 unit = 1 cm, forward = local +z) =================
+const robot = new THREE.Group(); scene.add(robot);
+const L0 = new THREE.Group(), L1 = new THREE.Group(), L2 = new THREE.Group(), wires = new THREE.Group();
+robot.add(L0, L1, L2, wires);
+const WR = 3.3, TRACK = 16.4;
+const PX = 6, PZ = 5.8; // standoff corners
+
+// --- Bottom tier
+box(13,.3,14,mat.acrylic,L0,0,4.6,0);
+const wheels = {};
+for (const side of [1,-1]) {
+  // TT motor
+  box(2.2,1.9,6.4,mat.motor,L0,side*5.4,3.3,-1.5);
+  box(2.3,1.9,.8,mat.white,L0,side*5.4,3.3,-5.1);
+  cylX(.25,1.5,mat.white,L0,side*7,3.3,-1.5,10);
+  // wheel
+  const w = new THREE.Group(); w.position.set(side*8.2,WR,-1.5); L0.add(w);
+  const spin = new THREE.Group(); w.add(spin);
+  cylX(WR,2.6,mat.tire,spin,0,0,0,36);
+  const tread = new THREE.Mesh(new THREE.TorusGeometry(WR-.35,.42,10,36),mat.tire); tread.rotation.y=Math.PI/2;
+  for (const dx of [-.95,.95]) { const t=tread.clone(); t.position.x=dx; t.castShadow=true; spin.add(t); }
+  cylX(2.25,2.7,mat.yellow,spin,side*.05,0,0,30);
+  cylX(.7,2.95,mat.yellow,spin,0,0,0,16);
+  for (let i=0;i<5;i++){ const s=box(.18,2.0,.55,mat.dark,spin,side*1.37,0,0); s.rotation.x=i*Math.PI*2/5; s.position.y=Math.cos(i*Math.PI*2/5)*1.2; s.position.z=Math.sin(i*Math.PI*2/5)*1.2; }
+  wheels[side>0?'L':'R'] = spin;
+}
+// caster ball
+mesh(new THREE.SphereGeometry(1.1,20,14),mat.metal,L0,0,1.1,5.6);
+mesh(new THREE.SphereGeometry(1.65,24,12,0,Math.PI*2,0,Math.PI/2),M(0xb9bec6,{metalness:.9,roughness:.3,side:THREE.DoubleSide}),L0,0,1.2,5.6);
+cylY(.6,2.0,mat.brass,L0,0,3.6,5.6,12);
+// HC-SR04
+box(4.6,2.1,.18,mat.pcbBlue,L0,0,6.5,6.95);
+for (const dx of [-1.3,1.3]) { cylZ(.82,1.3,mat.metal,L0,dx,6.5,7.7,24); cylZ(.62,1.32,mat.dark,L0,dx,6.5,7.71,20); }
+box(.9,.35,.35,mat.metal,L0,0,7.35,7.15);
+box(.25,1.2,.4,mat.dark,L0,0,5.25,6.9);
+// breadboard
+box(4.6,.9,3.4,mat.green,L0,1.6,5.2,-.2);
+for (let i=0;i<5;i++) box(3.8,.05,.12,mat.dark,L0,1.6,5.66,-1.3+i*.55);
+// motor driver
+box(3.2,.2,2.8,mat.red,L0,-3.2,4.95,-3.8);
+box(1.4,1.2,1.1,mat.dark,L0,-3.2,5.7,-3.8);
+for (const dx of [-1.2,1.2]) box(.7,.7,1.4,M(0x2b6fd6),L0,-3.2+dx,5.4,-3.8);
+
+// --- Middle tier
+for (const [x,z] of [[PX,PZ],[-PX,PZ],[PX,-PZ],[-PX,-PZ]]) cylY(.22,6.4,mat.brass,L1,x,7.8,z,10);
+box(13,.3,14,mat.acrylic,L1,0,11,0);
+// Arduino Uno + shield
+const UX=1.8, UZ=-1.4;
+box(6.9,.16,5.3,mat.uno,L1,UX,11.33,UZ);
+box(6.7,.16,5.1,M(0x1c3f8a),L1,UX,12.0,UZ); // shield
+for (const dz of [-2.35,2.35]) box(5.2,.7,.3,mat.dark,L1,UX,12.45,UZ+dz);
+box(1.6,1.1,1.25,mat.metal,L1,UX-3.2,11.95,UZ-1.4);
+box(1.4,1.1,.9,mat.dark,L1,UX-3.2,11.95,UZ+1.6);
+box(3.4,.3,.9,mat.dark,L1,UX+.6,11.55,UZ+.4);
+for (const [x,z,m] of [[UX+2.2,UZ-.9,mat.ledR],[UX+2.6,UZ-.9,mat.ledR],[UX-1.4,UZ+.4,mat.ledR],[UX-.2,UZ+1.2,mat.ledG]]) mesh(new THREE.SphereGeometry(.2,8,6),m,L1,x,12.15,z);
+const glow = new THREE.PointLight(0xff3030, 6, 14, 2); glow.position.set(UX+1,13,UZ); L1.add(glow);
+// 2× 18650 battery holder
+const BX=-1.8, BY=11.75, BZ=4.7;
+box(7.8,.4,4.2,mat.dark,L1,BX,BY-.4,BZ);
+for (const dz of [-2,2]) box(7.8,1.6,.2,mat.dark,L1,BX,BY+.2,BZ+dz);
+for (const dx of [-3.8,3.8]) box(.3,1.8,4.2,mat.dark,L1,BX+dx,BY+.3,BZ);
+for (const dz of [-1,1]) { cylX(.9,6.5,mat.cell,L1,BX,BY+.7,BZ+dz,24); cylX(.92,1.2,mat.white,L1,BX-1.5,BY+.7,BZ+dz,24); }
+
+// LDR light-sensor module (front left corner)
+box(1.6,.12,3,mat.pcbBlue,L1,-4.6,11.25,5.6);
+box(.7,.5,.7,M(0x2b6fd6),L1,-4.6,11.55,4.8);
+cylZ(.48,.25,M(0xd9a441,{roughness:.4}),L1,-4.6,12.0,7.15,20);
+for (const dx of [-.2,.2]) box(.06,.8,.06,mat.metal,L1,-4.6+dx,11.55,7.05);
+
+// --- Top tier
+for (const [x,z] of [[PX,PZ],[-PX,PZ],[PX,-PZ],[-PX,-PZ]]) cylY(.22,5.9,mat.brass,L2,x,14.05,z,10);
+box(13,.3,14,mat.acrylic,L2,0,17,0);
+// catapult (popsicle sticks)
+const cat = new THREE.Group(); cat.position.set(-.5,17.15,0); L2.add(cat);
+for (const dx of [-1.9,1.9]) box(.7,.5,11.5,mat.wood,cat,dx,.25,-.6);
+for (const dz of [4.6,-5.6]) box(4.6,.5,.9,mat.wood,cat,0,.25,dz);
+const PIV = new THREE.Vector3(0,1.6,3.2);
+for (const dx of [-1.9,1.9]) box(.6,1.5,.9,mat.wood,cat,dx,1.1,PIV.z);
+cylX(.2,4.6,mat.white,cat,0,PIV.y,PIV.z,10);
+// tower + rubber bands
+for (const dx of [-1.9,1.9]) box(.7,7.4,.7,mat.wood,cat,dx,4.2,5.2);
+box(4.6,.7,.8,mat.wood,cat,0,7.7,5.2);
+const arm = new THREE.Group(); arm.position.copy(PIV); cat.add(arm);
+box(.9,.4,9.4,mat.wood,arm,0,0,-4.4);
+const cup = new THREE.Group(); cup.position.set(0,.95,-8.6); arm.add(cup);
+mesh(new THREE.CylinderGeometry(1.65,1.55,1.5,28,1,true),mat.tape,cup,0,0,0);
+mesh(new THREE.CylinderGeometry(1.55,1.55,.15,28),mat.tape,cup,0,-.7,0);
+const ARM_L = 8.6;
+// sponge stopper (positioned by the launch angle)
+const stopper = new THREE.Group(); cat.add(stopper);
+const sponge = box(2.6,1.7,1.9,mat.sponge,stopper,0,0,0);
+const stopBar = box(4.6,.45,.45,mat.wood,cat,0,0,0);
+const posts = [-1.9,1.9].map(dx => box(.55,1,.55,mat.wood,cat,dx,0,0));
+// rubber bands
+const bandGeo = new THREE.CylinderGeometry(.1,.1,1,6); bandGeo.rotateX(Math.PI/2);
+const bands = [-.35,.35].map(() => { const b = new THREE.Mesh(bandGeo, M(0xf3efe6,{roughness:.7})); cat.add(b); return b; });
+
+// jumper wires
+let seed = 7; const rnd = () => (seed = (seed*16807)%2147483647)/2147483647;
+const wireCols = [0xff8a1f,0x2bb24c,0x8e4fd1,0x7a4a2a,0xf2d22e,0xf5f5f5,0x2f7fe0,0xe23b3b,0x0f9a8a];
+function wire(pts, c){ const curve = new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))); mesh(new THREE.TubeGeometry(curve,48,.12,6,false), M(c,{roughness:.5}), wires); }
+for (let i=0;i<11;i++){
+  const sx = UX-2.2+rnd()*4.6, sz = UZ+(i%2?2.35:-2.35), ey = 5.7;
+  const ex = i<4 ? 1+rnd()*2.4 : (i<7 ? -3.2+rnd()*1.5 : rnd()*2-1);
+  const ez = i<4 ? -1+rnd()*1.8 : (i<7 ? -3 : 6.7);
+  const out = 8.2+rnd()*2.2, yMid = 7+rnd()*5;
+  wire([[sx,12.7,sz],[sx+ (out-sx)*.5, 13.6+rnd(), sz*.6+1],[out,yMid+2,sz*.5+rnd()*3],[out+.4,yMid,rnd()*6-2],[out-1,6.2,ez*.5],[ex,ey,ez]], wireCols[i%wireCols.length]);
+}
+wire([[-1.5,6.8,6.85],[-4,8.4,7.4],[-7.8,9.5,5],[-6,12.4,1],[UX-2,12.7,UZ+2.35]],0x2f7fe0);
+wire([[1.5,6.8,6.85],[3.5,8.8,7.6],[7.2,10,6],[UX+2,12.7,UZ+2.35]],0x7a4a2a);
+wire([[UX-3,12.7,UZ+2.35],[-1,15.2,3],[-6.5,16,5],[-4,17.4,6.4],[-.5,17.6,5.8]],0xf5f5f5);
+wire([[5.4,4.3,-4.6],[7,5.8,-6.8],[2,6.5,-6.6],[-1.8,5.2,-4.6]],0xe23b3b);
+wire([[-5.4,4.3,-4.6],[-6.5,5.6,-6.6],[-4.2,5.3,-5]],0x2bb24c);
+
+// ================= ARENA =================
+const AW = 380, AD = 260;
+const floor = mesh(new THREE.PlaneGeometry(2400,2400), M(0xb6b9c1,{roughness:.95}), scene); floor.rotation.x=-Math.PI/2; floor.castShadow=false;
+const mat2 = mesh(new THREE.PlaneGeometry(AW,AD), M(0xd9dce1,{roughness:.9}), scene,0,.05,0); mat2.rotation.x=-Math.PI/2; mat2.castShadow=false;
+const grid = new THREE.GridHelper(AW, AW/20, 0x9aa0aa, 0xb8bcc4); grid.scale.z = AD/AW; grid.position.y=.1; grid.material.transparent=true; grid.material.opacity=.45; scene.add(grid);
+const solids = []; // collision boxes {x,z,w,d,h}
+function solid(x,z,w,d,h,m){ const o = box(w,h,d,m,scene,x,h/2,z); solids.push({x,z,w,d,h,mesh:o}); return o; }
+const wallM = M(0xf2f3f5,{roughness:.8});
+solid(0,-AD/2-2,AW+8,4,14,wallM); solid(0,AD/2+2,AW+8,4,14,wallM);
+solid(-AW/2-2,0,4,AD,14,wallM); solid(AW/2+2,0,4,AD,14,wallM);
+const obs = [
+  [-90,15,30,18,14,0xc58a4b],[70,-30,22,22,20,0x3d6fb6],[15,70,50,12,10,0xd9483b],
+  [-115,-50,18,30,16,0xc58a4b],[105,55,22,22,9,0x2e9e6b],[-25,-90,40,10,12,0x666a73],[165,-10,14,14,24,0xe0b13a]
+];
+for (const o of obs) solid(o[0],o[1],o[2],o[3],o[4],M(o[5],{roughness:.7}));
+// corner lamps + targets
+const CORN = [[1,1],[1,-1],[-1,-1],[-1,1]];
+const LAMP_TO_TARGET = 20; // the ball should land 20 cm in front of the lamp centre (the target ring surrounds the lamp)
+const lampSpot = new THREE.SpotLight(0xffe3a0, 0, 320, Math.PI/8, .55, 0); scene.add(lampSpot, lampSpot.target);
+const lampGlow = new THREE.PointLight(0xffd27a, 0, 90, 0); scene.add(lampGlow);
+const haloTex = (() => { const c=document.createElement('canvas'); c.width=c.height=128; const g=c.getContext('2d'); const r=g.createRadialGradient(64,64,0,64,64,64); r.addColorStop(0,'rgba(255,240,190,1)'); r.addColorStop(.3,'rgba(255,210,120,.55)'); r.addColorStop(1,'rgba(255,200,100,0)'); g.fillStyle=r; g.fillRect(0,0,128,128); return new THREE.CanvasTexture(c); })();
+const lamps = CORN.map(([sx,sz]) => {
+  const x = sx*(AW/2-16), z = sz*(AD/2-16), tx = x, tz = z;
+  const post = box(8,40,8,mat.dark,scene,x,20,z); solids.push({x,z,w:8,d:8,h:40,mesh:post});
+  const head = new THREE.Vector3(x-sx*5,40,z-sz*5);
+  const armB = box(1,1,9,mat.dark,scene,0,0,0); armB.position.copy(head).add(new THREE.Vector3(x,40,z)).multiplyScalar(.5); armB.lookAt(x,40,z);
+  const shade = mesh(new THREE.CylinderGeometry(2.2,4.2,5,20,1,true),M(0x2a2d33,{side:THREE.DoubleSide}),scene,head.x,head.y,head.z);
+  const bulbM = new THREE.MeshStandardMaterial({color:0xbfc3c9,emissive:0xffd27a,emissiveIntensity:0});
+  const bulb = mesh(new THREE.SphereGeometry(2.1,16,12),bulbM,scene,head.x,head.y-1.5,head.z);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));
+  halo.scale.setScalar(26); halo.position.copy(bulb.position); halo.visible=false; scene.add(halo);
+  return {x,z,tx,tz,head,bulbM,halo};
+});
+function lightOn(n){
+  lamps.forEach((l,i)=>{ l.bulbM.emissiveIntensity = i===n?3:0; l.bulbM.color.set(i===n?0xfff6dd:0xbfc3c9); l.halo.visible = i===n; });
+  const l = lamps[n]; lampSpot.position.copy(l.head); lampSpot.target.position.set(l.x-Math.sign(l.x)*20,0,l.z-Math.sign(l.z)*16); lampSpot.intensity = 3.2;
+  lampGlow.position.copy(l.head); lampGlow.intensity = 2;
+}
+function lightOff(){ lamps.forEach(l=>{ l.bulbM.emissiveIntensity=0; l.bulbM.color.set(0xbfc3c9); l.halo.visible=false; }); lampSpot.intensity=0; lampGlow.intensity=0; }
+const targets = lamps.map(l => {
+  const g = new THREE.Group(); g.position.set(l.x,.2,l.z); scene.add(g);
+  const disc = new THREE.Mesh(new THREE.RingGeometry(6,32,48), new THREE.MeshStandardMaterial({color:0xffffff,roughness:.8,emissive:0xf5c400,emissiveIntensity:0})); disc.rotation.x=-Math.PI/2; disc.receiveShadow=true; g.add(disc);
+  for (const [r1,r2] of [[16,24]]) { const ring = new THREE.Mesh(new THREE.RingGeometry(r1,r2,48), M(0xf5c400,{roughness:.6})); ring.rotation.x=-Math.PI/2; ring.position.y=.05; ring.receiveShadow=true; g.add(ring); }
+  for (const r of [31]) { const ring = new THREE.Mesh(new THREE.RingGeometry(r,r+1,48), M(0xf5c400,{roughness:.6})); ring.rotation.x=-Math.PI/2; ring.position.y=.05; g.add(ring); }
+  return {x:l.x,z:l.z,disc,flash:0};
+});
+
+// ultrasonic beam
+const coneGeo = new THREE.ConeGeometry(Math.tan(THREE.MathUtils.degToRad(15)),1,28,1,true); coneGeo.translate(0,-.5,0); coneGeo.rotateX(-Math.PI/2);
+const beamMat = new THREE.MeshBasicMaterial({color:0x2bd46a,transparent:true,opacity:.14,depthWrite:false,side:THREE.DoubleSide});
+const beam = new THREE.Mesh(coneGeo, beamMat); beam.position.set(0,6.5,8.4); L0.add(beam);
+const hitDot = new THREE.Mesh(new THREE.SphereGeometry(1.2,12,8), new THREE.MeshBasicMaterial({color:0x2bd46a})); scene.add(hitDot);
+
+// ================= STATE =================
+const S = {
+  x:0, z:-60, th:0, vL:0, vR:0, mode:'hunt', ldr:0, auto:'fwd', at:0, dist:400, blocked:false,
+  phi:0, w:0, cs:'ready', ct:0, power:290, elev:40, balls:[], shots:0, hits:0,
+  ex:0, exT:0, follow:true, keys:{f:0,b:0,l:0,r:0}
+};
+let held = null;
+function newBall(){ held = mesh(new THREE.SphereGeometry(1.15,18,12), mat.ball, cup, 0,.45,0); }
+newBall();
+
+// ===== Light hunt: scan → face the light → drive → aim → fire =====
+const H = {st:'wait', t:.6, lamp:-1, last:-1, best:-1, bestTh:0, scanned:0, misses:0, dir:1, result:null};
+const LDR_NEAR = 900; // facing the lamp at the stopping distance, the LDR reads at least this much
+// As on the real robot: the catapult power is fixed, so the robot stops at the right distance.
+// Stopping distance = catapult range + offset between release point and sonar + gap between target and lamp
+function catRange(){
+  const ps = THREE.MathUtils.degToRad(90 - S.elev), e = THREE.MathUtils.degToRad(S.elev);
+  const p = new THREE.Vector3(0,1.4,-8.6).applyAxisAngle(new THREE.Vector3(1,0,0), ps).add(PIV).add(cat.position);
+  const vy = S.power*Math.sin(e), vx = S.power*Math.cos(e), h = p.y - 1.15;
+  const t = (vy + Math.sqrt(vy*vy + 2*G*h))/G;
+  const R = vx*t;
+  return {R, stop: R + p.z - 8.4 + (LAMP_TO_TARGET - 4)};
+}
+const angDiff = (a,b) => Math.atan2(Math.sin(a-b), Math.cos(a-b));
+const turnCmd = e => Math.sign(e)*THREE.MathUtils.clamp(Math.abs(e)*2.2,.16,.8);
+function readLDR(){
+  if (H.lamp<0) return 35;
+  const l = lamps[H.lamp], dx=l.x-S.x, dz=l.z-S.z, d=Math.hypot(dx,dz);
+  const c = Math.max(0, Math.cos(angDiff(Math.atan2(dx,dz), S.th)));
+  return Math.round(35 + 985 * c**4 * Math.min(1, 160/(d+40)));
+}
+const stName = {wait:'Waiting for a light',scan:'Scanning the room with the LDR',face:'Turning to the brightest direction',go:'Driving towards the light',back:'Obstacle: reversing',side:'Obstacle: avoiding',fwd2:'Obstacle: avoiding',aim:'Aiming',flight:'Shot fired'};
+const stCode = {wait:'WAIT',scan:'SCAN',face:'FACE',go:'GO',back:'AVOID',side:'AVOID',fwd2:'AVOID',aim:'AIM',flight:'SHOT'};
+function hunt(dt){
+  H.t -= dt; let f=0, t=0;
+  const l = lamps[H.lamp];
+  switch (H.st){
+    case 'wait':
+      if (H.t<=0){ let n; do n=Math.floor(Math.random()*4); while(n===H.last); H.lamp=H.last=n; lightOn(n); H.st='scan'; H.scanned=0; H.best=-1; H.misses=0; }
+      break;
+    case 'scan':
+      t = .55;
+      if (S.ldr > H.best){ H.best=S.ldr; H.bestTh=S.th; }
+      H.scanned += Math.abs((S.vR-S.vL)/TRACK)*dt;
+      if (H.scanned > Math.PI*2+.2) H.st='face';
+      break;
+    case 'face': {
+      const e = angDiff(H.bestTh,S.th); t = turnCmd(e);
+      if (Math.abs(e)<.05){ H.st='go'; H.t=0; }
+      break; }
+    case 'go': case 'fwd2': {
+      const tx=l.x-S.x, tz=l.z-S.z, d=Math.hypot(tx,tz), e=angDiff(Math.atan2(tx,tz),S.th);
+      if (H.st==='fwd2'){ f=.8; if (H.t<=0) H.st='go'; }
+      else { f = Math.abs(e)>.6 ? .2 : .85; t = THREE.MathUtils.clamp(e*2,-.8,.8); }
+      const stop = catRange().stop;
+      // If the distance matches AND the LDR is above the "near" threshold, the thing ahead is the lamp; otherwise it is an obstacle
+      if (H.st==='go' && S.dist <= stop+3 && S.ldr >= LDR_NEAR && Math.abs(e) < .12){ H.st='aim'; H.t=.5; }
+      else if (S.dist<26 || S.blocked){ H.st='back'; H.t=.5; H.dir = e>0 ? -1 : 1; }
+      else if (H.st==='go' && H.t < -25){ H.st='scan'; H.scanned=0; H.best=-1; }
+      break; }
+    case 'back': f=-.6; if (H.t<=0){ H.st='side'; H.t=.3+Math.random()*.12; } break;
+    case 'side': t=H.dir; if (H.t<=0){ H.st='fwd2'; H.t=1.2; } break;
+    case 'aim': {
+      const e = angDiff(Math.atan2(l.x-S.x,l.z-S.z),S.th);
+      const stop = catRange().stop, de = S.dist - stop;
+      if (S.ldr < 600){ H.st='scan'; H.scanned=0; H.best=-1; break; }
+      if (Math.abs(e)>.015) t = turnCmd(e);
+      else if (Math.abs(de) > 2.5) f = THREE.MathUtils.clamp(de*.04, -.35, .35) || 0;
+      const still = Math.abs(S.vL)<1.5 && Math.abs(S.vR)<1.5;
+      if (Math.abs(e)<=.02 && Math.abs(de)<=2.5 && still && H.t<=0 && S.cs==='ready'){ H.result=null; fire(); H.st='flight'; }
+      break; }
+    case 'flight':
+      if (H.result!==null){
+        if (H.result){ lightOff(); H.st='wait'; H.t=1.6; }
+        else if (++H.misses>=3){ lightOff(); H.st='wait'; H.t=1.2; }
+        else { H.st='aim'; H.t=.8; }
+        H.result=null;
+      }
+      break;
+  }
+  return [f,t];
+}
+
+function setStopper(){
+  const ps = THREE.MathUtils.degToRad(90 - S.elev);
+  const p = new THREE.Vector3(0,1.25,-4.2).applyAxisAngle(new THREE.Vector3(1,0,0), ps).add(PIV);
+  stopper.position.copy(p); stopper.rotation.x = ps;
+  stopBar.position.set(0,p.y+.6,p.z);
+  for (const po of posts){ po.scale.y = p.y+.6-.5; po.position.set(po.position.x,(p.y+.6+.5)/2,p.z); }
+}
+setStopper();
+
+function fire(){
+  if (S.cs !== 'ready') return;
+  S.cs = 'swing'; S.w = 0;
+}
+
+// camera
+function camTarget(){ return new THREE.Vector3(S.x, 10, S.z); }
+camera.position.set(S.x+48, 36, S.z-52);
+controls.target.copy(camTarget());
+
+// UI
+const el = {dist:$('dist'),spd:$('spd'),score:$('score'),log:$('log'),toast:$('toast')};
+function setMode(m){
+  S.mode=m; S.auto='fwd';
+  $('mManual').setAttribute('aria-pressed',m==='manual'); $('mAuto').setAttribute('aria-pressed',m==='auto'); $('mHunt').setAttribute('aria-pressed',m==='hunt');
+  if (m==='hunt'){ H.st='wait'; H.t=.6; } else { H.lamp=-1; lightOff(); }
+}
+$('mManual').onclick=()=>setMode('manual'); $('mAuto').onclick=()=>setMode('auto'); $('mHunt').onclick=()=>setMode('hunt');
+$('fire').onclick=fire;
+$('power').oninput=e=>{S.power=+e.target.value;$('pv').textContent=S.power;};
+$('angle').oninput=e=>{S.elev=+e.target.value;$('av').textContent=S.elev;setStopper();};
+function toggleExplode(){ S.exT = S.exT?0:1; $('explode').setAttribute('aria-pressed',!!S.exT); }
+$('explode').onclick=toggleExplode;
+$('follow').onclick=()=>{S.follow=!S.follow;$('follow').setAttribute('aria-pressed',S.follow);};
+$('reset').onclick=()=>{ Object.assign(S,{x:0,z:-60,th:0,vL:0,vR:0,shots:0,hits:0,auto:'fwd'}); for(const b of S.balls) scene.remove(b.m); S.balls=[]; setMode(S.mode); };
+const keyMap = {KeyW:'f',ArrowUp:'f',KeyS:'b',ArrowDown:'b',KeyA:'l',ArrowLeft:'l',KeyD:'r',ArrowRight:'r'};
+addEventListener('keydown',e=>{
+  if (e.target.tagName==='INPUT') return;
+  if (keyMap[e.code]) { S.keys[keyMap[e.code]]=1; e.preventDefault(); }
+  else if (e.code==='Space'){ fire(); e.preventDefault(); }
+  else if (e.code==='KeyM') setMode({manual:'auto',auto:'hunt',hunt:'manual'}[S.mode]);
+  else if (e.code==='KeyH') setMode('hunt');
+  else if (e.code==='KeyE') toggleExplode();
+});
+addEventListener('keyup',e=>{ if (keyMap[e.code]) S.keys[keyMap[e.code]]=0; });
+for (const b of document.querySelectorAll('.pad button')){
+  const k=b.dataset.k;
+  const on=e=>{e.preventDefault();S.keys[k]=1;b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(_){}};
+  const off=()=>{S.keys[k]=0;b.classList.remove('on');};
+  b.addEventListener('pointerdown',on); b.addEventListener('pointerup',off); b.addEventListener('pointercancel',off); b.addEventListener('lostpointercapture',off);
+}
+// part labels (shown in the exploded view)
+const labelDefs = [
+  ['HC-SR04 ultrasonic sensor',L0,[0,8.4,7.6]],['TT motor + wheel',L0,[8.2,7.4,-1.5]],['Caster ball',L0,[-2,0.5,10]],
+  ['LDR light sensor',L1,[-4.6,13.2,7.2]],['Motor driver',L0,[-3.2,6.6,-3.8]],['Breadboard',L0,[2.5,6.2,-2.5]],
+  ['Arduino Uno + shield',L1,[UX,13.4,UZ]],['2× 18650 Li-ion',L1,[BX,13.6,BZ]],
+  ['Catapult arm and cup',L2,[-.5,20.5,-8]],['Sponge stopper',L2,[-.5,23.5,4]]
+];
+const labelBox = $('labels');
+const labels = labelDefs.map(([t,g,p])=>{ const d=document.createElement('div'); d.className='lb'; d.textContent=t; labelBox.appendChild(d); return {d,g,p:new THREE.Vector3(...p)}; });
+
+// ================= LOOP =================
+const ray = new THREE.Raycaster(); ray.far = 400;
+const solidMeshes = solids.map(s=>s.mesh);
+const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(), up = new THREE.Vector3(0,1,0);
+const VMAX = 45, RR = 10.5, G = 981;
+let logT = 0, lines = [];
+
+function hitsSolid(x,z){
+  if (Math.abs(x) > AW/2-RR || Math.abs(z) > AD/2-RR) return true;
+  for (const s of solids){ const cx=Math.max(s.x-s.w/2,Math.min(x,s.x+s.w/2)), cz=Math.max(s.z-s.d/2,Math.min(z,s.z+s.d/2)); if ((x-cx)**2+(z-cz)**2 < RR*RR) return true; }
+  return false;
+}
+function sense(){
+  const origin = L0.localToWorld(tmp.set(0,6.5,8.4)).clone();
+  let best = 400, pt = null;
+  for (const a of [-7,0,7]){
+    const th = S.th + THREE.MathUtils.degToRad(a);
+    ray.set(origin, tmp2.set(Math.sin(th),0,Math.cos(th)));
+    const h = ray.intersectObjects(solidMeshes,false)[0];
+    if (h && h.distance < best){ best = h.distance; pt = h.point.clone(); }
+  }
+  S.dist = best;
+  if (pt){ hitDot.visible=true; hitDot.position.copy(pt); } else hitDot.visible=false;
+}
+
+function drive(dt){
+  let f=0,t=0;
+  if (S.mode==='manual'){ f=S.keys.f-S.keys.b; t=S.keys.l-S.keys.r; }
+  else if (S.mode==='hunt'){ [f,t] = hunt(dt); }
+  else {
+    S.at -= dt;
+    if (S.auto==='fwd'){ f=.8; if (S.dist<32 || S.blocked){ S.auto='back'; S.at=.45; } }
+    else if (S.auto==='back'){ f=-.6; if (S.at<=0){ S.auto='turn'; S.at=.5+Math.random()*.7; S.dir=Math.random()<.5?1:-1; } }
+    else { t=S.dir; if (S.at<=0) S.auto='fwd'; }
+  }
+  const tl = THREE.MathUtils.clamp(f*VMAX - t*VMAX*.75,-VMAX,VMAX), tr = THREE.MathUtils.clamp(f*VMAX + t*VMAX*.75,-VMAX,VMAX);
+  const k = Math.min(1,dt*7); S.vL += (tl-S.vL)*k; S.vR += (tr-S.vR)*k;
+  const v = (S.vL+S.vR)/2, om = (S.vR-S.vL)/TRACK;
+  const th = S.th + om*dt, nx = S.x + Math.sin(th)*v*dt, nz = S.z + Math.cos(th)*v*dt;
+  S.blocked = hitsSolid(nx,nz);
+  if (!S.blocked){ S.x=nx; S.z=nz; S.th=th; }
+  else if (!hitsSolid(S.x,S.z)) S.th = th; // may still turn on the spot
+  wheels.L.rotation.x += S.vL*dt/WR; wheels.R.rotation.x += S.vR*dt/WR;
+  robot.position.set(S.x,0,S.z); robot.rotation.y = S.th;
+  // slight body shake while driving
+  robot.rotation.x = Math.sin(performance.now()/90)*Math.min(Math.abs(v),40)*.00008;
+}
+
+function catapult(dt){
+  const ps = THREE.MathUtils.degToRad(90 - S.elev);
+  if (S.cs==='swing'){
+    S.w += 320*dt; S.phi += S.w*dt;
+    if (S.phi >= ps){
+      S.phi = ps; S.cs='hold'; S.ct=.5; S.shots++;
+      const wp = held.getWorldPosition(new THREE.Vector3());
+      cup.remove(held); held.position.copy(wp); scene.add(held);
+      const dir = new THREE.Vector3(0,Math.cos(ps),Math.sin(ps)).applyAxisAngle(up,S.th).multiplyScalar(S.power);
+      const v = (S.vL+S.vR)/2; dir.x += Math.sin(S.th)*v; dir.z += Math.cos(S.th)*v;
+      S.balls.push({m:held,v:dir,touched:false,life:14,hunt:S.mode==='hunt'});
+      held = null;
+      if (S.balls.length>14){ scene.remove(S.balls[0].m); S.balls.shift(); }
+    }
+  } else if (S.cs==='hold'){ S.ct-=dt; if (S.ct<=0) S.cs='return'; }
+  else if (S.cs==='return'){ S.phi -= 1.6*dt; if (S.phi<=0){ S.phi=0; S.cs='ready'; newBall(); } }
+  arm.rotation.x = S.phi;
+  // update the rubber bands
+  bands.forEach((b,i)=>{
+    const dx = i?.35:-.35;
+    const a = new THREE.Vector3(dx,.25,-3).applyAxisAngle(new THREE.Vector3(1,0,0),S.phi).add(PIV);
+    const c = new THREE.Vector3(dx*3.6,7.7,5.2);
+    b.position.copy(a).add(c).multiplyScalar(.5); b.scale.set(1,1,a.distanceTo(c));
+    b.lookAt(cat.localToWorld(c.clone()));
+  });
+}
+
+function balls(dt){
+  for (const b of S.balls){
+    const r=1.15, p=b.m.position, v=b.v;
+    v.y -= G*dt; p.addScaledVector(v,dt);
+    if (p.y < r){
+      p.y = r;
+      if (!b.touched){
+        b.touched=true; let hit=false;
+        for (const t of targets){ const dd=Math.hypot(p.x-t.x,p.z-t.z); if (dd>6 && dd<32){ S.hits++; t.flash=1; hit=true; showToast(); } }
+        if (b.hunt && S.mode==='hunt') H.result = hit;
+      }
+      if (v.y < -40){ v.y = -v.y*.45; v.x*=.8; v.z*=.8; } else { v.y=0; v.x*=1-dt*2.2; v.z*=1-dt*2.2; }
+    }
+    for (const s of solids){
+      if (p.y-r > s.h) continue;
+      const dx=p.x-s.x, dz=p.z-s.z, ox=s.w/2+r-Math.abs(dx), oz=s.d/2+r-Math.abs(dz);
+      if (ox>0 && oz>0){
+        const oy = s.h + r - p.y;
+        if (oy < ox && oy < oz && v.y<0){ p.y = s.h + r; if (!b.touched){ b.touched=true; if (b.hunt && S.mode==='hunt') H.result=false; } v.y = Math.abs(v.y)>40 ? -v.y*.45 : 0; v.x*=1-dt*2; v.z*=1-dt*2; }
+        else if (ox<oz){ p.x += Math.sign(dx)*ox; v.x = -v.x*.5; }
+        else { p.z += Math.sign(dz)*oz; v.z = -v.z*.5; }
+      }
+    }
+    b.m.rotation.x += v.z*dt/r; b.m.rotation.z -= v.x*dt/r;
+  }
+  for (const t of targets){ t.flash = Math.max(0,t.flash-dt*1.2); t.disc.material.emissiveIntensity = t.flash*1.5; }
+}
+
+let toastT;
+function showToast(){ el.toast.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>el.toast.classList.remove('show'),900); }
+
+function resize(){ const w=stage.clientWidth,h=stage.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+const ro = new ResizeObserver(resize); ro.observe(stage); resize();
+
+const clock = new THREE.Clock();
+function frame(){
+  const dt = Math.min(clock.getDelta(), 1/30);
+  sense(); S.ldr = readLDR(); drive(dt); catapult(dt);
+  const dim = S.mode==='hunt' && H.lamp>=0 ? .55 : 1;
+  hemi.intensity += (1.1*dim-hemi.intensity)*Math.min(1,dt*3); sun.intensity += (2*dim-sun.intensity)*Math.min(1,dt*3);
+  for (let i=0;i<3;i++) balls(dt/3);
+  // exploded view
+  S.ex += (S.exT-S.ex)*Math.min(1,dt*5);
+  L1.position.y = S.ex*10; L2.position.y = S.ex*21; wires.visible = S.ex < .04;
+  // sonar beam
+  const d = Math.min(S.dist, 400), near = S.dist < 32;
+  beam.scale.setScalar(d); beamMat.color.set(near?0xe5484d:0x2bd46a); hitDot.material.color.copy(beamMat.color);
+  // follow camera
+  if (S.follow){ const tg = camTarget(); tg.y += S.ex*14; tmp.subVectors(tg, controls.target); camera.position.add(tmp); controls.target.copy(tg); }
+  controls.update();
+  renderer.render(scene,camera);
+  // labels
+  const Wd=stage.clientWidth,Hd=stage.clientHeight;
+  for (const l of labels){
+    const p = l.g.localToWorld(l.p.clone()).project(camera);
+    l.d.style.left = ((p.x+1)/2*Wd)+'px'; l.d.style.top = ((1-p.y)/2*Hd)+'px';
+    l.d.style.opacity = S.ex>.7 && p.z<1 ? 1 : 0;
+  }
+  // HUD
+  el.dist.textContent = S.dist>=400 ? '>400 cm' : Math.round(S.dist)+' cm';
+  el.dist.classList.toggle('near', near);
+  el.spd.textContent = Math.round(Math.abs((S.vL+S.vR)/2))+' cm/s';
+  el.score.textContent = S.hits+'/'+S.shots;
+  $('ldrV').textContent = S.ldr; $('ldrBar').firstChild.style.width = (S.ldr/1023*100)+'%';
+  $('state').textContent = S.mode==='hunt' ? stName[H.st]+' · range ≈ '+Math.round(catRange().R)+' cm' : (S.mode==='auto' ? 'Autonomous: obstacle avoidance' : 'Manual driving');
+  logT += dt;
+  if (logT > .25){
+    logT = 0;
+    const pw = v => String(Math.round(v/VMAX*255)).padStart(4);
+    const st = S.mode==='auto' ? {fwd:'FWD',back:'BACK',turn:'TURN'}[S.auto] : S.mode==='hunt' ? stCode[H.st] : 'MANUAL';
+    lines.push(`d=${String(S.dist>=400?'---':Math.round(S.dist)).padStart(3)} L=${pw(S.vL)} R=${pw(S.vR)} LDR=${String(S.ldr).padStart(4)} ${st}`);
+    if (lines.length>5) lines.shift();
+    el.log.textContent = lines.join('\n');
+  }
+  requestAnimationFrame(frame);
+}
+frame();
+// read-only hook for automated screenshots
+window.__sim = {S, H, scene, camera, controls, setMode, toggleExplode, fire};
+}
+</script>
+</body>
+</html>
