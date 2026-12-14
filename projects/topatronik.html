@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOPATRONIK | Berkay Göçer</title>
+  <meta name="description" content="TOPATRONIK: a goalkeeper training machine that aims itself with computer vision and shoots at 30–110 km/h to the point the coach selects on a tablet.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=2026-12-14c">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="../index.html" class="logo">BG<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#learning">Learning</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="detail">
+    <div class="container">
+      <a href="../index.html#projects" class="back-link">← All projects</a>
+
+      <p class="project-type">Mechatronic System Design · Graduation project</p>
+      <h1>TOPATRONIK — Automatically Aiming Goalkeeper Training Machine</h1>
+      <p class="lead">
+        A goalkeeper training machine that finds the goal with a camera, aims itself and shoots the ball at a
+        chosen speed to the exact point the coach taps on a tablet — and records every shot.
+      </p>
+
+      <img class="detail-media" src="../images/topatronik/hero.jpg"
+           alt="3D model of TOPATRONIK: full assembly with ball hopper, and a close-up of the launch head with two red flywheels">
+
+      <div class="detail-grid">
+        <article class="prose">
+          <h2>The problem</h2>
+          <p>
+            In goalkeeper training, shots are mostly taken by the coach, so the same shot cannot be repeated
+            under the same conditions and is rarely measured. Commercial ball launchers repeat the speed, but
+            are still aimed by hand or by remote control.
+          </p>
+
+          <h2>How it works</h2>
+          <ul>
+            <li><strong>Launch:</strong> the ball is squeezed between two counter-rotating Ø300 mm wheels with
+                polyurethane rims, each driven by a 500 W, 24 V DC motor. The launch energy is stored in the
+                wheels, so the machine runs on batteries.</li>
+            <li><strong>Aiming:</strong> stepper motors turn the head through self-locking worm stages —
+                pan ±30°, tilt −3° to +30°.</li>
+            <li><strong>Feeding:</strong> an 11-ball hopper and an L-shaped pusher deliver one ball per shot.</li>
+            <li><strong>Vision:</strong> a single USB camera detects the goal corners (confirmed by the
+                operator), computes the goal's position, and a drag-including ball-flight model gives the axis
+                angles and wheel speed. The impact point is measured by fitting a trajectory to the ball in flight.</li>
+            <li><strong>Control:</strong> a Raspberry Pi 5 runs vision, aiming and the web interface; an STM32
+                runs the wheel-speed loops (PI with feed-forward), axis positioning and safety interlocks.</li>
+            <li><strong>Safety:</strong> controlled ramped braking, backed by a hardware braking path that
+                works even if the software fails.</li>
+          </ul>
+
+          <h2>Requirements</h2>
+          <p>30–110 km/h shots · 11–20 m from the goal · any point of a 7.32 × 2.44 m goal · ≤ 10 s between shots · ≥ 2 h on one charge</p>
+
+          <h2>Design-stage results</h2>
+          <table class="spec">
+            <thead><tr><th>Requirement</th><th>Target</th><th>Design value</th></tr></thead>
+            <tbody>
+              <tr><td>Wheel speed recovery after a shot (±1%)</td><td>≤ 2 s</td><td>0.68 s</td></tr>
+              <tr><td>Longest aiming move</td><td>≤ 6 s</td><td>5.0 s</td></tr>
+              <tr><td>Goal distance error at 20 m</td><td>≤ 20 cm</td><td>9.9 cm</td></tr>
+              <tr><td>Impact point measurement at 20 m</td><td>±10 cm</td><td>10.0 cm</td></tr>
+              <tr><td>Shot interval</td><td>≤ 10 s</td><td>≤ 9.3 s</td></tr>
+              <tr><td>Operating time</td><td>≥ 2 h</td><td>≈ 3 h</td></tr>
+              <tr><td>Lowest safety factor</td><td>≥ 1.5</td><td>1.55</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Results from calculations and simulations; they will be confirmed on the prototype.</p>
+
+          <h2>Inside the design</h2>
+          <div class="gallery">
+            <figure>
+              <img class="detail-media" src="../images/topatronik/views.jpg" alt="Front, side and rear views of the machine" loading="lazy">
+              <figcaption>Front, side and rear views</figcaption>
+            </figure>
+            <figure>
+              <img class="detail-media" src="../images/topatronik/chassis.jpg" alt="Chassis with track plates, batteries and pan platform" loading="lazy">
+              <figcaption>Chassis, batteries and pan platform</figcaption>
+            </figure>
+            <figure>
+              <img class="detail-media" src="../images/topatronik/camera.jpg" alt="Camera position on the machine and the camera's view of the goal and goalkeeper" loading="lazy">
+              <figcaption>Camera position and its view of the goal</figcaption>
+            </figure>
+            <figure>
+              <img class="detail-media" src="../images/topatronik/flywheel-runup.jpg" alt="Simulation plot of flywheel speeds and motor currents during run-up" loading="lazy">
+              <figcaption>Simulated flywheel run-up: speeds and currents</figcaption>
+            </figure>
+          </div>
+
+          <h2>Next steps</h2>
+          <p>Build the prototype and test it in the field: wheel speed, aiming accuracy and impact-point measurement.</p>
+
+          <h2>Team</h2>
+          <p>Berkay Göçer · Muhammed Furkan Koşar · Koray Akdoğan — supervised by Prof. Dr. Hüseyin Üvet</p>
+
+          <!-- TODO: add a "My role" section describing your own contribution -->
+        </article>
+
+        <aside class="facts">
+          <dl>
+            <div><dt>Course</dt><dd>Mechatronic System Design · Yıldız Technical University</dd></div>
+            <div><dt>Team</dt><dd>3 students</dd></div>
+            <div><dt>Status</dt><dd>Design complete (interim report, Dec 2026) · prototype next</dd></div>
+            <div><dt>Hardware</dt><dd>Raspberry Pi 5 · STM32 Nucleo-F446RE · 2 × 500 W DC motors · stepper motors · 24 V battery</dd></div>
+            <div><dt>Mass</dt><dd>152 kg</dd></div>
+          </dl>
+          <ul class="tags"><li>Computer vision</li><li>Control</li><li>Embedded</li><li>Mechanical design</li></ul>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Berkay Göçer · Hand-built with HTML, CSS &amp; JavaScript</p>
+    </div>
+  </footer>
+
+</body>
+</html>

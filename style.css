@@ -785,3 +785,26 @@ a { color: inherit; text-decoration: none; }
 /* An odd last image in a gallery spans the full width */
 .gallery figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .gallery figure:last-child:nth-child(odd) img { aspect-ratio: 2 / 1; }
+
+/* Specification tables on project pages */
+.spec {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  margin: 8px 0;
+}
+.spec th, .spec td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.spec th {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  color: var(--accent-2);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.spec td { color: var(--muted); }
+.spec td:last-child { color: var(--text); font-weight: 600; }
+.prose .note { font-size: 0.85rem; }
