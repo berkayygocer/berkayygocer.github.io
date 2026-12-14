@@ -565,10 +565,13 @@ a { color: inherit; text-decoration: none; }
 
 .card-photo {
   width: calc(100% + 36px);
+  max-width: none;
   margin: -18px -18px 14px;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  object-position: center;
   display: block;
+  border-bottom: 1px solid var(--border);
 }
 
 .skill-group {
@@ -621,6 +624,9 @@ a { color: inherit; text-decoration: none; }
 .project h3 a:hover { color: var(--accent); }
 
 .read-more {
+  position: relative;   /* sits above the card-wide link, so it is clickable on its own */
+  z-index: 1;
+  width: fit-content;
   color: var(--accent);
   font-weight: 600;
   font-size: 0.9rem;
@@ -723,16 +729,10 @@ a { color: inherit; text-decoration: none; }
   .facts { position: static; }
 }
 
-/* CAD renders have a white background: show them whole on a light panel */
+/* CAD renders are pre-padded to 16:9, so they fill the frame like photos */
 .card-photo.render,
 .detail-media.render {
-  object-fit: contain;
-  background: #f8fafc;
-}
-
-.detail-media.render {
-  max-height: 520px;
-  padding: 16px;
+  background: #f1f3f7;
 }
 
 .gallery {
@@ -742,8 +742,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .gallery figure { margin: 0; }
-.gallery img { height: 100%; max-height: 420px; object-fit: cover; }
-.gallery img.render { object-fit: contain; }
+.gallery img { aspect-ratio: 16 / 9; object-fit: cover; }
 .gallery figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
 
 .badge {
@@ -760,4 +759,25 @@ a { color: inherit; text-decoration: none; }
 
 @media (max-width: 680px) {
   .gallery { grid-template-columns: 1fr; }
+}
+
+/* Clickable preview image that opens the interactive presentation */
+.detail-media-link {
+  position: relative;
+  display: block;
+}
+
+.detail-media-link:hover .detail-media { border-color: var(--accent); }
+
+.play-badge {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: #04131f;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 10px;
+  white-space: nowrap;
 }
