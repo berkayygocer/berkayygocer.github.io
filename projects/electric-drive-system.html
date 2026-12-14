@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=2026-12-14">
+  <link rel="stylesheet" href="../style.css?v=2026-12-14b">
 </head>
 <body>
 
@@ -31,52 +31,52 @@
       <p class="project-type">Electric Drive Systems · Team project</p>
       <h1>Electric Vehicle Electric Drive System Design</h1>
       <p class="lead">
-        We designed the complete electric drive system of a rear-wheel-drive family EV — from what the
-        customer wants, to the motor, reducer, SiC inverter and battery — and presented it as an
-        interactive 3D web presentation with live calculations.
+        Full electric drive system of a family EV — from requirements to motor, inverter and battery —
+        built as an interactive 3D presentation.
       </p>
 
       <a href="../presentations/electric-drive-system.html" class="detail-media-link" target="_blank" rel="noopener">
-        <img class="detail-media" src="../images/electric-drive.jpg"
-             alt="Slide from the presentation: interactive motor torque–speed envelope with sliders for speed, grade and acceleration">
+        <img class="detail-media" src="../images/eds/title.jpg"
+             alt="Title slide of the presentation: an electric car driving through a 3D landscape">
         <span class="play-badge">Open the interactive presentation ↗</span>
       </a>
 
       <div class="detail-grid">
         <article class="prose">
-          <h2>Design approach</h2>
-          <p>
-            We followed the order a drivetrain engineer works in: customer wishes are turned into measurable
-            requirements, the architecture is defined, the torque, power and speed needed at the wheel are
-            calculated, and only then are the components selected. Every result is checked against the
-            requirements — if a component changes, the chain is recalculated.
-          </p>
-
-          <h2>Requirements</h2>
-          <ul>
-            <li>0–100 km/h in ≤ 6.2 s</li>
-            <li>Istanbul–Ankara (≥ 450 km) at 110 km/h on one charge</li>
-            <li>Top speed 201 km/h; 120 km/h continuously on a 6% motorway grade</li>
-            <li>Pulling away on a 30% car-park ramp, fully loaded with 5 people</li>
-          </ul>
+          <h2>Targets</h2>
+          <p>0–100 km/h ≤ 6.2 s · 450 km at 110 km/h · 201 km/h top speed · 30% ramp with 5 people</p>
 
           <h2>Result</h2>
           <ul>
-            <li><strong>Power:</strong> 208 kW peak (set by the 0–100 target), ≥ 70 kW continuous</li>
-            <li><strong>Reducer:</strong> single-speed, two-stage, u = 9.04 — chosen from the wheel-slip limit and the motor speed class</li>
-            <li><strong>Motor:</strong> interior-permanent-magnet synchronous reluctance motor (reference: Tesla Model 3 rear motor) — 420 N·m, 208 kW, ≈ 18,000 rpm</li>
-            <li><strong>Inverter:</strong> Infineon SiC power module (750 V / 620 A) with isolated gate drivers and a film DC-link capacitor</li>
-            <li><strong>Battery:</strong> 96s42p pack of 4,032 cylindrical cells — 346 V nominal, 72.6 kWh gross / 66.8 kWh usable</li>
-            <li><strong>Range check:</strong> 14.8 kWh/100 km at 110 km/h → ≈ 450 km</li>
+            <li><strong>Motor:</strong> 208 kW, 420 N·m (IPM-SynRM)</li>
+            <li><strong>Reducer:</strong> single-speed, u = 9.04</li>
+            <li><strong>Inverter:</strong> SiC, 750 V / 620 A</li>
+            <li><strong>Battery:</strong> 96s42p, 346 V, 72.6 kWh → ≈ 450 km</li>
           </ul>
 
-          <h2>The interactive presentation</h2>
-          <p>
-            Instead of static slides, the 22-slide presentation runs in the browser: sliders for speed, grade
-            and acceleration update the motor operating point on the torque–speed envelope in real time,
-            consumption and range curves are calculated live, and a 3D scene shows the vehicle and its drive
-            components.
-          </p>
+          <h2>Inside the presentation</h2>
+          <div class="gallery">
+            <figure>
+              <img class="detail-media" src="../images/electric-drive.jpg" alt="Drive architecture slide with an X-ray view of the car showing battery, inverter, motor and reducer" loading="lazy">
+              <figcaption>Drive architecture</figcaption>
+            </figure>
+            <figure>
+              <img class="detail-media" src="../images/eds/gear-ratio.jpg" alt="Gear ratio slide with a handwritten derivation on paper" loading="lazy">
+              <figcaption>Gear ratio</figcaption>
+            </figure>
+            <figure>
+              <img class="detail-media" src="../images/eds/torque-speed.jpg" alt="Interactive motor torque–speed envelope with sliders" loading="lazy">
+              <figcaption>Torque–speed envelope</figcaption>
+            </figure>
+            <figure>
+              <img class="detail-media" src="../images/eds/inverter.jpg" alt="Inverter slide with current versus motor speed chart" loading="lazy">
+              <figcaption>Inverter</figcaption>
+            </figure>
+            <figure>
+              <img class="detail-media" src="../images/eds/battery.jpg" alt="Battery sizing slide with the car's components and a consumption–range chart" loading="lazy">
+              <figcaption>Battery and range</figcaption>
+            </figure>
+          </div>
 
           <h2>Team</h2>
           <p>Muhammed Furkan Koşar · Yunus Emre Erdem · Koray Akdoğan · Berkay Göçer</p>
@@ -88,8 +88,7 @@
           <dl>
             <div><dt>Course</dt><dd>Electric Drive Systems · Yıldız Technical University</dd></div>
             <div><dt>Team</dt><dd>4 students</dd></div>
-            <div><dt>Topics</dt><dd>Vehicle dynamics · Motor sizing · Power electronics · Battery design · Motor control</dd></div>
-            <div><dt>Format</dt><dd>Interactive web presentation (HTML, JavaScript, WebGL)</dd></div>
+            <div><dt>Format</dt><dd>Interactive 3D web presentation</dd></div>
           </dl>
           <a href="../presentations/electric-drive-system.html" class="btn btn-primary" target="_blank" rel="noopener">Open presentation</a>
         </aside>

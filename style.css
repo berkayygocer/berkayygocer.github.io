@@ -781,3 +781,7 @@ a { color: inherit; text-decoration: none; }
   border-radius: 10px;
   white-space: nowrap;
 }
+
+/* An odd last image in a gallery spans the full width */
+.gallery figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.gallery figure:last-child:nth-child(odd) img { aspect-ratio: 2 / 1; }
