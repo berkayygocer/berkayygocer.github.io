@@ -901,3 +901,5 @@ body.lb-open { overflow: hidden; }
   .split { grid-template-columns: 1fr; }
   .split figure { max-width: 320px; }
 }
+.prose > figure { margin: 16px 0; }
+.prose > figure figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }

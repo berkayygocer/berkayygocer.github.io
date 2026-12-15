@@ -57,6 +57,16 @@
           <h2>Targets</h2>
           <p>≥ 20% more energy than fixed panels · &lt; 2° tracking error · 20% less water than timer irrigation</p>
 
+          <h2>Control software</h2>
+          <p>
+            ESP32 firmware with a hardware-independent core: sun position from the clock, LDR correction,
+            wind stow, battery and irrigation rules — checked by 88 unit tests and a full-day simulation.
+          </p>
+          <figure>
+            <img class="detail-media" src="../images/helio/day-simulation.jpg" alt="One-day simulation: the panel follows the sun, stows flat in a storm at 15:00, and the pump runs only when the soil is dry" loading="lazy">
+            <figcaption>One simulated July day: the array follows the sun and goes flat in a storm at 15:00</figcaption>
+          </figure>
+
           <h2>Inside the presentation</h2>
           <div class="gallery">
             <figure>
@@ -95,6 +105,7 @@
             <div><dt>Status</dt><dd>In progress · Fall 2026</dd></div>
           </dl>
           <ul class="tags"><li>Mechatronics</li><li>Control</li><li>Embedded</li><li>Project management</li></ul>
+          <a href="https://github.com/berkayygocer/heliosu-solar-tracker" class="btn btn-primary" target="_blank" rel="noopener">View code on GitHub</a>
         </aside>
       </div>
     </div>
